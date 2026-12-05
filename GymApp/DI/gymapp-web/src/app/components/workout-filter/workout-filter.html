@@ -1,0 +1,56 @@
+<section class="filtros" aria-label="Filtros de rutinas">
+  <div class="busqueda">
+    <label for="buscar">Buscar rutina</label>
+
+    <input
+      #texto
+      id="buscar"
+      type="search"
+      placeholder="Escribe el nombre..."
+      [value]="busqueda()"
+      (input)="busquedaChange.emit(texto.value)"
+    />
+  </div>
+
+  <fieldset>
+    <legend>Nivel de dificultad</legend>
+
+    <div class="niveles">
+      <button
+        type="button"
+        [class.activo]="nivel() === 'todos'"
+        [attr.aria-pressed]="nivel() === 'todos'"
+        (click)="nivelChange.emit('todos')">
+        Todos
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="nivel() === 'principiante'"
+        [attr.aria-pressed]="nivel() === 'principiante'"
+        (click)="nivelChange.emit('principiante')">
+        Principiante
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="nivel() === 'intermedio'"
+        [attr.aria-pressed]="nivel() === 'intermedio'"
+        (click)="nivelChange.emit('intermedio')">
+        Intermedio
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="nivel() === 'avanzado'"
+        [attr.aria-pressed]="nivel() === 'avanzado'"
+        (click)="nivelChange.emit('avanzado')">
+        Avanzado
+      </button>
+    </div>
+  </fieldset>
+
+  <button type="button" class="limpiar" (click)="limpiar()">
+    Limpiar filtros
+  </button>
+</section>

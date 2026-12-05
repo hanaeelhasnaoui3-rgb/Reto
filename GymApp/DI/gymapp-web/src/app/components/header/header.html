@@ -1,0 +1,45 @@
+<header class="cabecera">
+  <div class="interior">
+
+    <div class="identidad">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <g transform="rotate(-45 24 24)">
+            <rect class="barra"
+                  x="16" y="22" width="16" height="4" rx="2" />
+            <rect class="disco"
+                  x="12" y="15" width="4.5" height="18" rx="2" />
+            <rect class="disco"
+                  x="31.5" y="15" width="4.5" height="18" rx="2" />
+            <rect class="disco-fino"
+                  x="8.5" y="19" width="3" height="10" rx="1.5" />
+            <rect class="disco-fino"
+                  x="36.5" y="19" width="3" height="10" rx="1.5" />
+          </g>
+        </svg>
+      </span>
+
+      <div class="textos">
+        <h1 class="titulo">GYM<span class="app">APP</span></h1>
+        <p class="lema">Rutinas de gimnasio</p>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Navegación principal">
+      <a routerLink="/"
+         routerLinkActive="activo"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Rutinas
+      </a>
+
+      <a routerLink="/acerca" routerLinkActive="activo">
+        Acerca de
+      </a>
+
+      <a routerLink="/contacto" routerLinkActive="activo">
+        Contacto
+      </a>
+    </nav>
+
+  </div>
+</header>

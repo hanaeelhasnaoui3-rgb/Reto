@@ -1,0 +1,68 @@
+
+<section class="detalle">
+
+  @if (workout) {
+
+    <div class="cabecera-detalle">
+      <h2>{{ workout.nombre }}</h2>
+      <span class="nivel">Nivel {{ workout.nivel }}</span>
+    </div>
+
+    <p class="descripcion">{{ workout.descripcion }}</p>
+
+    <h3>Ejercicios ({{ workout.ejercicios.length }})</h3>
+
+    @for (ejercicio of workout.ejercicios; track $index) {
+
+      <article class="ejercicio">
+
+        @if (ejercicio.series.length > 0) {
+          <img
+            [src]="ejercicio.series[0].foto"
+            [alt]="ejercicio.nombre"
+          />
+        }
+
+        <div class="info-ejercicio">
+
+          <h4>{{ ejercicio.nombre }}</h4>
+
+          <p>{{ ejercicio.descripcion }}</p>
+
+          <p class="datos">
+            {{ ejercicio.series.length }} series
+            · {{ tiempoEjercicio(ejercicio) | duracion }}
+          </p>
+
+          <p class="descanso">
+            Descanso: {{ ejercicio.descanso }} s
+          </p>
+
+          @if (workoutIndice >= 0) {
+            <a
+              class="ver-series"
+              [routerLink]="['/ejercicio', workoutIndice, $index]">
+              Ver series →
+            </a>
+          }
+
+        </div>
+
+      </article>
+    }
+
+    <div class="tiempo-total">
+      <span>Duración total estimada</span>
+      <strong>{{ tiempoTotal() | duracion }}</strong>
+    </div>
+
+  } @else {
+
+    <div class="sin-seleccion">
+      <h2>Detalle de la rutina</h2>
+      <p>Selecciona una rutina para ver sus ejercicios.</p>
+    </div>
+
+  }
+
+</section>

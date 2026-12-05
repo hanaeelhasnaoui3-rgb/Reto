@@ -1,0 +1,806 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guía del proyecto GymApp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>:root{color-scheme:light;--bg:#f1f5fa;--bg-glass:rgba(241,245,250,.9);--surface:#ffffff;--surface-2:#e8eef6;--node:#f5f8fc;--ink:#13202e;--ink-2:#3c4e65;--line:#d2dce9;--line-strong:#9fb1c7;--accent:#0b6cd9;--accent-ink:#0a56b0;--accent-soft:#e3effd;--on-accent:#ffffff;--done:#0b7a4b;--done-ink:#09653e;--done-soft:#dff3e8;--on-done:#ffffff;--doing:#a35800;--doing-ink:#864800;--doing-soft:#ffefd2;--on-doing:#ffffff;--code-bg:#e8eff8;--code-ink:#0b4a96;--seg-a:#0b6cd9;--seg-b:#0a4f9f;--navy:#142232;--shadow:0 1px 1px rgba(15,30,50,.04), 0 12px 32px -14px rgba(15,30,50,.22);--hero-1:#0d1a29;--hero-2:#15324f;--hero-ink:#f2f7fd;--hero-ink-2:#b9cade;--hero-line:rgba(255,255,255,.18);--hero-accent:#78baff;--hero-done:#4fd59c;--hero-doing:#f5b95f;--font:'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--font-head:'Barlow Condensed','Barlow','Arial Narrow','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b131c;--bg-glass:rgba(11,19,28,.9);--surface:#121d29;--surface-2:#182636;--node:#162331;--ink:#e8eff7;--ink-2:#a8b8cb;--line:#243548;--line-strong:#425872;--accent:#4c9dff;--accent-ink:#8ec2ff;--accent-soft:#102b49;--on-accent:#071524;--done:#4cc995;--done-ink:#73dcae;--done-soft:#0f3727;--on-done:#06251a;--doing:#f2b55a;--doing-ink:#f6c985;--doing-soft:#382a10;--on-doing:#2b1a00;--code-bg:#182a3d;--code-ink:#a9d1ff;--seg-a:#4c9dff;--seg-b:#2f7fe0;--navy:#1b3350;--shadow:0 0 0 1px rgba(255,255,255,.03);}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b131c;--bg-glass:rgba(11,19,28,.9);--surface:#121d29;--surface-2:#182636;--node:#162331;--ink:#e8eff7;--ink-2:#a8b8cb;--line:#243548;--line-strong:#425872;--accent:#4c9dff;--accent-ink:#8ec2ff;--accent-soft:#102b49;--on-accent:#071524;--done:#4cc995;--done-ink:#73dcae;--done-soft:#0f3727;--on-done:#06251a;--doing:#f2b55a;--doing-ink:#f6c985;--doing-soft:#382a10;--on-doing:#2b1a00;--code-bg:#182a3d;--code-ink:#a9d1ff;--seg-a:#4c9dff;--seg-b:#2f7fe0;--navy:#1b3350;--shadow:0 0 0 1px rgba(255,255,255,.03);}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+img,svg{max-width:100%}
+a{color:var(--accent-ink)}
+p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);color:var(--code-ink);padding:.1em .38em;border-radius:5px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font-family:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1152px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- barra superior ---------- */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg-glass);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
+.brand{font:700 1.3rem var(--font-head);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.brand i{font-style:normal;color:var(--accent-ink)}
+.brand small{font:500 .82rem var(--font);text-transform:none;letter-spacing:0;color:var(--ink-2);margin-left:10px}
+.navlinks{display:flex;gap:2px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{padding:9px 11px;border-radius:8px;font-size:.92rem;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.navlinks a:hover{background:var(--surface-2);color:var(--ink)}
+@media (max-width:700px){.brand small{display:none}}
+
+/* ---------- cabecera ---------- */
+.hero{position:relative;overflow:hidden;color:var(--hero-ink);background:radial-gradient(900px 420px at 88% -10%,rgba(76,157,255,.28),transparent 60%),linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 24px);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(36px,6vw,72px)}
+@media (max-width:880px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.eyebrow{font:600 .8rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--hero-ink-2);margin-bottom:14px}
+.hero h1{margin:0;font-family:var(--font-head);line-height:.92;font-weight:700;text-transform:uppercase}
+.hero h1 .kicker{display:block;font:600 clamp(1rem,.9rem + .7vw,1.3rem) var(--font);letter-spacing:.24em;color:var(--hero-ink-2);margin-bottom:6px}
+.hero h1 .logo{display:block;font-size:clamp(4.2rem,2.2rem + 10vw,8.4rem);letter-spacing:-.005em}
+.hero h1 .logo span{color:var(--hero-accent)}
+.lead{margin-top:20px;max-width:46ch;font-size:1.1rem;color:var(--hero-ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.facts li{font-size:.86rem;font-weight:600;padding:5px 12px;border:1px solid var(--hero-line);border-radius:999px;color:var(--hero-ink)}
+.hero-state{background:rgba(255,255,255,.07);border:1px solid var(--hero-line);border-radius:16px;padding:20px}
+.hero-state h2{margin:0 0 14px;font:700 .78rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--hero-ink-2)}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:0 0 12px}
+.seg{display:grid;place-items:center;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:8px;color:var(--hero-ink);font:700 1.05rem var(--font-head);text-decoration:none}
+.seg:hover{border-color:#fff}
+.seg[data-state="done"]{background:var(--hero-done);border-color:transparent;color:#052a1b}
+.seg[data-state="doing"]{background:var(--hero-doing);border-color:transparent;color:#2b1a00}
+@media (max-width:480px){.strip{gap:3px}.seg{height:34px;border-radius:6px;font-size:.92rem}}
+.tally{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--hero-ink);margin-bottom:14px}
+.tally span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;border:1px solid rgba(255,255,255,.5);vertical-align:-1px}
+.tally .t-done::before{background:var(--hero-done);border-color:transparent}
+.tally .t-doing::before{background:var(--hero-doing);border-color:transparent}
+.state-list{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--hero-line);display:grid;gap:8px;font-size:.92rem;color:var(--hero-ink-2)}
+.state-list b{color:var(--hero-ink)}
+.hero code{background:rgba(255,255,255,.12);color:#fff}
+
+/* ---------- secciones ---------- */
+.sec{padding-top:clamp(48px,7vw,88px);scroll-margin-top:60px}
+.sec-h{display:grid;gap:10px;max-width:780px;margin-bottom:28px}
+.label{font:700 .76rem var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--accent-ink)}
+h2,h3{font-family:var(--font-head);font-weight:700;letter-spacing:.005em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,1.3rem + 2.8vw,2.9rem)}
+h3{font-size:1.5rem}
+.sec-lead{color:var(--ink-2);font-size:1.075rem;max-width:68ch}
+.fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.fig>figcaption{padding:14px 20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.92rem;max-width:none}
+.fig+.fig{margin-top:28px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font:600 .72rem var(--mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+.bd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 .74rem var(--font);white-space:nowrap}
+.bd.is-done{background:var(--done);color:var(--on-done)}
+.bd.is-doing{background:var(--doing);color:var(--on-doing)}
+
+/* ---------- mapa (SVG) ---------- */
+.map-wide{display:none}
+@media (min-width:1040px){.map-wide{display:block}.map-narrow{display:none}}
+.map{display:block;width:100%;height:auto}
+.map .lane-col{fill:var(--surface-2)}
+.map .band-line{stroke:var(--line);stroke-width:1}
+.map .lane-name{font:700 11px var(--font);letter-spacing:.12em;fill:var(--ink)}
+.map .lane-sub{font:500 11px var(--font);fill:var(--ink-2)}
+.map .crit{fill:var(--surface);stroke:var(--line-strong)}
+.map .crit-t{font:600 10.5px var(--mono);fill:var(--ink-2)}
+.map .node{fill:var(--node);stroke:var(--line-strong);stroke-width:1.2}
+.map .node.main{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.map .node.card{fill:var(--surface)}
+.map .legend{fill:var(--surface);stroke:var(--line)}
+.map .cap{font:700 10.5px var(--font);letter-spacing:.14em;fill:var(--ink-2)}
+.map .n-title{font:700 14px var(--font);fill:var(--ink)}
+.map .n-title-s{font:700 13px var(--font);fill:var(--ink)}
+.map .n-sub{font:500 11.5px var(--mono);fill:var(--ink-2)}
+.map .n-body{font:500 12px var(--font);fill:var(--ink-2)}
+.map .n-body-b{font:700 12px var(--font);fill:var(--ink)}
+.map .leg-t{font:500 11.5px var(--font);fill:var(--ink-2)}
+.map .chip{fill:var(--surface);stroke:var(--line-strong)}
+.map .chip.acc{stroke:var(--accent)}
+.map .chip.use{stroke-dasharray:3 3}
+.map .chip-t{font:500 11.5px var(--mono);fill:var(--ink)}
+.map .e-data,.map .e-evt,.map .e-use{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map .e-data{stroke:var(--accent);stroke-width:1.8}
+.map .e-evt{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4}
+.map .e-use{stroke:var(--ink-2);stroke-width:1.3;stroke-dasharray:3 4}
+.map .mk-acc{fill:var(--accent)}
+.map .mk-use{fill:var(--ink-2)}
+.map .e-label{font:500 11.5px var(--mono);fill:var(--accent-ink)}
+.map .e-label-g{font:500 11.5px var(--mono);fill:var(--ink-2)}
+.map .frame{fill:none;stroke:var(--line-strong);stroke-width:1.3;stroke-dasharray:7 5}
+.map .tab{fill:var(--surface);stroke:var(--line-strong)}
+.map .tab-t{font:500 11px var(--mono);fill:var(--ink-2)}
+.map .pill{fill:var(--surface);stroke:var(--accent);padding:0}
+.map .pill-t{font:600 10.5px var(--mono);fill:var(--accent-ink)}
+.map .badge-c{fill:var(--accent)}
+.map .badge-t{font:700 11px var(--font);fill:var(--on-accent)}
+.map .badge.is-done .badge-c{fill:var(--done)}
+.map .badge.is-done .badge-t{fill:var(--on-done)}
+.map .badge.is-doing .badge-c{fill:var(--doing)}
+.map .badge.is-doing .badge-t{fill:var(--on-doing)}
+
+/* ---------- mapa (móvil) ---------- */
+.mflow{list-style:none;margin:0;padding:18px 16px;display:grid;gap:0}
+.ml{display:grid;gap:10px}
+.ml-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ml-n{font:700 .78rem var(--font);text-transform:uppercase;letter-spacing:.14em}
+.ml-s{font-size:.84rem;color:var(--ink-2)}
+.ml-node{background:var(--node);border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px}
+.ml-t{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ml-node p{margin-top:5px;color:var(--ink-2);font-size:.93rem}
+.ml-link{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0 10px 16px;color:var(--accent-ink);font:500 .84rem var(--mono)}
+.ml-link.use{color:var(--ink-2)}
+.ml-g{font-size:1.2rem;line-height:1}
+
+/* ---------- esquema de pantalla ---------- */
+.wire-body{display:grid;gap:26px;padding:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.wire-body{grid-template-columns:minmax(0,1fr) 236px;align-items:start}}
+.wf-cap{margin:0 0 10px;font:700 .72rem var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2)}
+.wf-desk{display:none}
+@media (min-width:640px){.wf-desk{display:block}}
+.wf-grid{display:grid;gap:8px;grid-template-columns:minmax(0,.8fr) minmax(0,1.9fr) minmax(0,1.2fr);grid-template-areas:"head head head" "filter list detail"}
+.z{position:relative;min-width:0;border:1.5px dashed var(--line-strong);border-radius:10px;padding:32px 10px 28px;background:var(--surface)}
+.z-head{grid-area:head;display:flex;align-items:center;padding:12px 14px;border:0;background:var(--navy);color:#fff}
+.z-head .z-tag{background:rgba(255,255,255,.14);color:#e8f1fb}
+.z-logo{font:700 1.25rem var(--font-head);letter-spacing:.04em;text-transform:uppercase;margin-top:14px}
+.z-logo i{font-style:normal;color:#78baff}
+.z-filter{grid-area:filter}.z-list{grid-area:list}.z-detail{grid-area:detail}
+.z-tag{position:absolute;top:7px;left:8px;font:500 .68rem var(--mono);color:var(--accent-ink);background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+.z-crit{position:absolute;bottom:7px;right:9px;font:600 .68rem var(--mono);color:var(--ink-2)}
+.sk-btns{display:flex;flex-wrap:wrap;gap:5px}
+.sk-btn{font:600 .72rem var(--font);padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface)}
+.sk-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sk-input{margin-top:9px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 9px;font-size:.76rem;color:var(--ink-2)}
+.sk-count{margin-bottom:8px;font-size:.76rem;color:var(--ink-2)}
+.sk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sk-card{display:grid;gap:5px;border:1px solid var(--line-strong);border-radius:10px;padding:6px;background:var(--surface)}
+.sk-card.sel{border:2px solid var(--accent);background:var(--accent-soft);padding:5px}
+.sk-img{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,var(--surface-2) 0%,var(--line) 100%)}
+.sk-card b{font-size:.78rem;line-height:1.2}
+.sk-meta{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;color:var(--ink-2)}
+.sk-meta span:last-child{font-variant-numeric:tabular-nums}
+.sk-h{display:block;font-size:.9rem;line-height:1.2}
+.sk-total{margin:4px 0 8px;font-size:.78rem;color:var(--ink-2)}
+.sk-total b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sk-ex{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.78rem}
+.sk-th{display:block;width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--surface-2),var(--line))}
+.sk-ex em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.phone{display:grid;gap:8px;max-width:236px;margin-inline:auto;border:2px solid var(--line-strong);border-radius:24px;padding:12px 10px}
+.phone .z{padding-top:30px;padding-bottom:12px}
+.phone .z-head{padding:10px 12px;grid-area:auto}
+.phone .sk-cards{grid-template-columns:minmax(0,1fr)}
+.zones{list-style:none;margin:0;padding:0 20px 8px;border-top:1px solid var(--line)}
+.zones li{display:grid;grid-template-columns:130px 190px minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.zones li:last-child{border-bottom:0}
+.zones .zn{font-weight:700}
+@media (max-width:860px){.zones li{grid-template-columns:minmax(0,1fr) auto}.zones li>span:nth-child(3){grid-column:1/-1}}
+
+/* ---------- cómo viaja un cambio ---------- */
+.chg{list-style:none;margin:0;padding:20px;display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+.chg li{display:grid;gap:6px;align-content:start;background:var(--node);border:1px solid var(--line-strong);border-radius:12px;padding:14px}
+.chg .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 .9rem var(--font-head)}
+.chg b{font-size:1rem;line-height:1.25}
+.chg p{font-size:.88rem;color:var(--ink-2)}
+.chg .a{background:none;border:0;padding:6px 0;text-align:center;color:var(--accent-ink);font:600 1.6rem/1 var(--font)}
+.chg .ah{display:inline-block;transform:rotate(90deg)}
+@media (min-width:1000px){.chg{grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch}.chg .a{display:grid;place-items:center;padding:0}.chg .ah{transform:none}}
+
+/* ---------- hoja de ruta ---------- */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px}
+.btn{font:600 .85rem var(--font);padding:8px 14px;min-height:38px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.tools .note{flex:1 1 280px;font-size:.88rem;color:var(--ink-2)}
+.phase{margin-top:44px}
+.phase-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.phase-k{font:700 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:2px 9px;border-radius:6px}
+.phase-d{flex-basis:100%;color:var(--ink-2);font-size:.95rem;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{--nd:42px;position:relative;display:grid;grid-template-columns:var(--nd) minmax(0,1fr);gap:14px;scroll-margin-top:68px}
+.step:not(:last-child)::before{content:"";position:absolute;left:calc(var(--nd)/2 - 1px);top:calc(var(--nd) + 4px);bottom:-16px;width:2px;background:var(--line)}
+.num{position:relative;z-index:1;width:var(--nd);height:var(--nd);display:grid;place-items:center;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);color:var(--ink);font:700 1.3rem var(--font-head)}
+.step[data-state="done"] .num{background:var(--done);border-color:var(--done);color:var(--on-done)}
+.step[data-state="doing"] .num{background:var(--doing-soft);border-color:var(--doing);color:var(--doing-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:8px 14px;padding:11px 16px;min-height:var(--nd);border-radius:14px}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary:hover{background:var(--surface-2)}
+.card[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.st-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.st-title{font-weight:600;font-size:1.06rem;line-height:1.25}
+.st-meta{display:flex;align-items:center;gap:10px}
+.state{font:600 .75rem var(--font);padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.step[data-state="done"] .state{background:var(--done-soft);border-color:transparent;color:var(--done-ink)}
+.step[data-state="doing"] .state{background:var(--doing-soft);border-color:transparent;color:var(--doing-ink)}
+.count{font:500 .8rem var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chev{width:22px;height:22px;position:relative}
+.chev::before{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .15s}
+.card[open] .chev::before{transform:rotate(225deg);top:9px}
+@media (max-width:620px){
+  .step{--nd:36px;gap:10px}
+  .num{font-size:1.1rem}
+  .card>summary{grid-template-columns:minmax(0,1fr) 22px}
+  .st-meta{grid-column:1}
+  .st-main .pills{display:none}
+}
+.body{display:grid;gap:16px;padding:16px}
+.que{max-width:70ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.lbl{font:700 .72rem var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2);margin-right:4px}
+.row code{white-space:normal}
+.checks{border:0;margin:0;padding:0;min-width:0}
+.checks legend{padding:0;margin-bottom:4px}
+.checks label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border-radius:8px;cursor:pointer;line-height:1.4}
+.checks label:hover{background:var(--surface-2)}
+.checks input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.checks input:checked+span{color:var(--ink-2)}
+.crit-full{display:flex;flex-wrap:wrap;gap:6px}
+.crit-full .pill{font-family:var(--font);font-weight:600;font-size:.76rem}
+
+/* ---------- rúbrica ---------- */
+.weights{display:flex;height:38px;margin:0 0 28px;padding:0;list-style:none;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.weights li{flex:var(--w) 1 0;min-width:0;display:grid;place-items:center;background:var(--seg-a);color:var(--on-accent);font:600 .76rem var(--mono)}
+.weights li:nth-child(even){background:var(--seg-b)}
+@media (max-width:640px){.weights li{font-size:0}}
+.weights-note{font-size:.85rem;color:var(--ink-2);margin:-18px 0 24px}
+.rub{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rub>li{display:grid;grid-template-columns:230px 130px minmax(0,1fr) 190px;gap:8px 24px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.rn{display:flex;align-items:baseline;gap:10px}
+.cid{font:700 .8rem var(--mono);color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+.cname{font-weight:700}
+.wt{display:grid;gap:5px}
+.wt b{font:600 .88rem var(--mono)}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);width:calc(var(--w)/15*100%)}
+.look{max-width:62ch}
+.quote{margin-top:6px;font-size:.88rem;color:var(--ink-2)}
+.quote q{quotes:"«" "»"}
+.go{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.go button{font:600 .76rem var(--font);padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;min-height:30px}
+.go button:hover{border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:960px){.rub>li{grid-template-columns:minmax(0,1fr) 130px}.rub .look,.rub .go{grid-column:1/-1}.go{justify-content:flex-start}}
+.restr{margin-top:24px;padding:16px 18px;border:1px dashed var(--line-strong);border-radius:12px;font-size:.95rem;color:var(--ink-2)}
+.restr b{color:var(--ink)}
+
+/* ---------- equipo ---------- */
+.lanes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.lane{padding:20px;display:grid;gap:10px;align-content:start}
+.lane-k{display:flex;align-items:center;gap:10px}
+.lane-k span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font:700 1.15rem var(--font-head)}
+.lane h3{font-size:1.35rem}
+.lane p{color:var(--ink-2);font-size:.95rem}
+.rules-h{margin:40px 0 10px}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.nw{white-space:nowrap}
+.rules li{padding:12px 0;border-bottom:1px solid var(--line)}
+.base{margin-top:16px;color:var(--ink-2);font-size:.95rem;max-width:70ch}
+
+/* ---------- errores ---------- */
+.errs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 44px;border-top:1px solid var(--line)}
+.errs li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.errs .eh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.errs b{font-weight:700}
+.errs .where{font:600 .72rem var(--mono);color:var(--ink-2)}
+.errs p{color:var(--ink-2);font-size:.94rem}
+
+/* ---------- pie ---------- */
+.foot{padding-block:56px 72px;color:var(--ink-2);font-size:.9rem}
+.foot .wrap{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.muted{color:var(--ink-2);font-size:.9rem}.row code.base{background:transparent;border:1px dashed var(--line-strong)}</style>
+<div class="app" lang="es"><nav class="topnav" aria-label="Secciones de la guía"><div class="wrap"><span class="brand">Gym<i>App</i><small>Guía del proyecto</small></span><div class="navlinks"><a href="#mapa" data-goto="mapa">Mapa</a><a href="#pantalla" data-goto="pantalla">Pantalla</a><a href="#pasos" data-goto="pasos">Pasos</a><a href="#rubrica" data-goto="rubrica">Rúbrica</a><a href="#equipo" data-goto="equipo">Equipo</a><a href="#errores" data-goto="errores">Errores</a></div></div></nav>
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Reto 1 · Desarrollo de Interfaces · 2º&nbsp;DAM</p>
+    <h1><span class="kicker">Guía del proyecto</span><span class="logo">Gym<span>App</span></span></h1>
+    <p class="lead">Un mapa para construir la web paso a paso, del paso 0 a la entrega. Sigue el enunciado y la rúbrica, y sirve para repartir el trabajo en equipo.</p>
+    <ul class="facts"><li>Angular + TypeScript</li><li>Una sola página</li><li>Solo consulta</li><li>Lee <code>gimnasio.json</code></li></ul>
+  </div>
+  <aside class="hero-state" aria-label="Estado del proyecto">
+    <h2>Estado a 22 de octubre</h2>
+    <div class="strip"><a class="seg" href="#paso-0" data-goto="paso-0" data-step="0" data-title="Preparar el proyecto" data-state="done" aria-label="Paso 0: Preparar el proyecto, hecho (3 de 3)">0</a><a class="seg" href="#paso-1" data-goto="paso-1" data-step="1" data-title="gimnasio.json" data-state="doing" aria-label="Paso 1: gimnasio.json, en curso (3 de 5)">1</a><a class="seg" href="#paso-2" data-goto="paso-2" data-step="2" data-title="Interfaces" data-state="done" aria-label="Paso 2: Interfaces, hecho (3 de 3)">2</a><a class="seg" href="#paso-3" data-goto="paso-3" data-step="3" data-title="Servicio con HttpClient" data-state="doing" aria-label="Paso 3: Servicio con HttpClient, en curso (2 de 4)">3</a><a class="seg" href="#paso-4" data-goto="paso-4" data-step="4" data-title="Pipes" data-state="doing" aria-label="Paso 4: Pipes, en curso (2 de 3)">4</a><a class="seg" href="#paso-5" data-goto="paso-5" data-step="5" data-title="Tiempo total" data-state="doing" aria-label="Paso 5: Tiempo total, en curso (1 de 2)">5</a><a class="seg" href="#paso-6" data-goto="paso-6" data-step="6" data-title="Componentes y comunicación" data-state="todo" aria-label="Paso 6: Componentes y comunicación, por hacer (0 de 4)">6</a><a class="seg" href="#paso-7" data-goto="paso-7" data-step="7" data-title="Selección y ejercicios" data-state="todo" aria-label="Paso 7: Selección y ejercicios, por hacer (0 de 4)">7</a><a class="seg" href="#paso-8" data-goto="paso-8" data-step="8" data-title="Filtro por nivel y búsqueda" data-state="todo" aria-label="Paso 8: Filtro por nivel y búsqueda, por hacer (0 de 4)">8</a><a class="seg" href="#paso-9" data-goto="paso-9" data-step="9" data-title="Sin resultados" data-state="todo" aria-label="Paso 9: Sin resultados, por hacer (0 de 3)">9</a><a class="seg" href="#paso-10" data-goto="paso-10" data-step="10" data-title="Diseño responsive y accesibilidad" data-state="todo" aria-label="Paso 10: Diseño responsive y accesibilidad, por hacer (0 de 5)">10</a><a class="seg" href="#paso-11" data-goto="paso-11" data-step="11" data-title="Pruebas con los valores de la rúbrica" data-state="todo" aria-label="Paso 11: Pruebas con los valores de la rúbrica, por hacer (0 de 6)">11</a><a class="seg" href="#paso-12" data-goto="paso-12" data-step="12" data-title="Publicar y documentar" data-state="todo" aria-label="Paso 12: Publicar y documentar, por hacer (0 de 6)">12</a></div>
+    <div class="tally" aria-live="polite">
+      <span class="t-done" id="t-done">2 pasos hechos</span><span class="t-doing" id="t-doing">4 en curso</span><span id="t-todo">7 por hacer</span>
+    </div>
+    <ul class="state-list">
+      <li><b>Pasos 0 a 5</b>: el código ya está en el proyecto. Falta probar en el navegador lo que tiene la casilla sin marcar.</li>
+      <li><b>Pasos 6 a 9</b>: preparados en <code>cambios-pasos-6-a-9.zip</code>. Falta copiarlos al proyecto.</li>
+      <li><b>Pasos 10 a 12</b>: por hacer. El CSS del paso 10 ya viene en ese zip; falta revisarlo a 375 px.</li>
+    </ul>
+  </aside>
+</div></header><main>
+<section class="sec" id="mapa"><div class="wrap">
+  <header class="sec-h"><p class="label">Mapa del proyecto</p><h2>De los datos a la pantalla</h2><p class="sec-lead">Los datos entran por arriba y salen en pantalla por abajo. El estado vive en un solo sitio, <code>App</code>. Los demás componentes solo muestran y avisan.</p></header>
+  <figure class="fig">
+    <div class="map-wide"><svg class="map" viewBox="0 0 1072 934" role="img" aria-label="Mapa del proyecto en seis carriles. Datos: gimnasio.json se lee por HTTP. Servicio: WorkoutService, con las interfaces Gimnasio, Workout, Ejercicio y Serie, guarda workouts, cargando y error. Estado: App guarda busqueda, nivel y seleccionado y calcula workoutsFiltrados. Pantalla: App pasa datos con Input a workout-filter, workout-list con workout-card y workout-detail, y estos avisan con Output. Ayudas: el pipe duracion y tiempo.ts. Entrega: pruebas, ng build, máquina virtual, GitHub y zip para Classroom." xmlns="http://www.w3.org/2000/svg"><defs><marker id="gm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.2 L9 5 L1 8.8 z" class="mk-acc"/></marker><marker id="gm-ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.2 L9 5 L1 8.8 z" class="mk-use"/></marker></defs><rect x="0" y="0" width="104" height="934" class="lane-col"/><line x1="104" y1="0" x2="104" y2="934" class="band-line"/><line x1="0" y1="104" x2="1072" y2="104" class="band-line"/><line x1="0" y1="254" x2="1072" y2="254" class="band-line"/><line x1="0" y1="446" x2="1072" y2="446" class="band-line"/><line x1="0" y1="716" x2="1072" y2="716" class="band-line"/><line x1="0" y1="834" x2="1072" y2="834" class="band-line"/><text x="14" y="28" class="lane-name">DATOS</text><text x="14" y="45" class="lane-sub">paso 1</text><rect x="14" y="56" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="68.5" class="crit-t" text-anchor="middle">C2</text><text x="14" y="132" class="lane-name">SERVICIO</text><text x="14" y="149" class="lane-sub">pasos 2 · 3</text><rect x="14" y="160" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="172.5" class="crit-t" text-anchor="middle">C1</text><rect x="49" y="160" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="172.5" class="crit-t" text-anchor="middle">C2</text><text x="14" y="282" class="lane-name">ESTADO</text><text x="14" y="299" class="lane-sub">pasos 6 · 8</text><rect x="14" y="310" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="322.5" class="crit-t" text-anchor="middle">C1</text><rect x="49" y="310" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="322.5" class="crit-t" text-anchor="middle">C5</text><rect x="14" y="333" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="345.5" class="crit-t" text-anchor="middle">C6</text><text x="14" y="474" class="lane-name">PANTALLA</text><text x="14" y="491" class="lane-sub">pasos 6 a 10</text><rect x="14" y="502" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="514.5" class="crit-t" text-anchor="middle">C1</text><rect x="49" y="502" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="514.5" class="crit-t" text-anchor="middle">C3</text><rect x="14" y="525" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="537.5" class="crit-t" text-anchor="middle">C4</text><rect x="49" y="525" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="537.5" class="crit-t" text-anchor="middle">C7</text><rect x="14" y="548" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="560.5" class="crit-t" text-anchor="middle">C8</text><rect x="49" y="548" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="560.5" class="crit-t" text-anchor="middle">C9</text><text x="14" y="744" class="lane-name">AYUDAS</text><text x="14" y="761" class="lane-sub">pasos 4 · 5</text><rect x="14" y="772" width="30" height="18" rx="9" class="crit"/><text x="29.0" y="784.5" class="crit-t" text-anchor="middle">C4</text><rect x="49" y="772" width="30" height="18" rx="9" class="crit"/><text x="64.0" y="784.5" class="crit-t" text-anchor="middle">C7</text><text x="14" y="862" class="lane-name">ENTREGA</text><text x="14" y="879" class="lane-sub">pasos 11 · 12</text><rect x="14" y="890" width="36" height="18" rx="9" class="crit"/><text x="32.0" y="902.5" class="crit-t" text-anchor="middle">C10</text><rect x="124" y="16" width="470" height="70" rx="10" class="node"/><text x="140" y="42" class="n-title">gimnasio.json</text><text x="140" y="60" class="n-sub">public/data/gimnasio.json · solo lectura</text><text x="140" y="77" class="n-body">6 workouts · niveles 0 a 4 · tiempos en segundos · imágenes por URL</text><g class="badge" data-steps="1"><circle cx="148" cy="16" r="11.5" class="badge-c"/><text x="148" y="20" class="badge-t" text-anchor="middle">1</text></g><rect x="612" y="12" width="436" height="80" rx="10" class="legend"/><text x="628" y="32" class="cap">CÓMO LEER EL MAPA</text><path d="M628 50 L656 50" class="e-data" marker-end="url(#gm-ah)"/><text x="664" y="54" class="leg-t">datos que bajan</text><path d="M776 50 L804 50" class="e-evt" marker-end="url(#gm-ah)"/><text x="812" y="54" class="leg-t">avisos que suben</text><path d="M932 50 L960 50" class="e-use" marker-end="url(#gm-ah-g)"/><text x="968" y="54" class="leg-t">usa</text><circle cx="637" cy="75" r="9.5" class="badge-c leg-badge"/><text x="637" y="79" class="badge-t" text-anchor="middle">1</text><text x="656" y="79" class="leg-t">paso de la hoja de ruta · verde = hecho · ámbar = en curso</text><path d="M300 86 L300 121" class="e-data" marker-end="url(#gm-ah)"/><text x="312" y="117" class="e-label">HTTP GET · data/gimnasio.json</text><rect x="124" y="122" width="344" height="112" rx="10" class="node main"/><text x="140" y="148" class="n-title">WorkoutService</text><text x="140" y="166" class="n-sub">services/workout.service.ts</text><text x="140" y="189" class="n-sub">http.get&lt;Gimnasio&gt;('data/gimnasio.json')</text><text x="140" y="213" class="n-body">Guarda en signals: workouts · cargando · error</text><g class="badge" data-steps="3"><circle cx="148" cy="122" r="11.5" class="badge-c"/><text x="148" y="126" class="badge-t" text-anchor="middle">3</text></g><rect x="548" y="122" width="500" height="112" rx="10" class="node"/><text x="564" y="148" class="n-title">Interfaces TypeScript</text><text x="564" y="166" class="n-sub">models/ · una interfaz por archivo</text><rect x="564" y="176" width="75.4" height="24" rx="6" class="chip acc"/><text x="574" y="192" class="chip-t">Gimnasio</text><path d="M641.4 188 L659.4 188" class="e-data" marker-end="url(#gm-ah)"/><rect x="663.375" y="176" width="68.5" height="24" rx="6" class="chip acc"/><text x="673.4" y="192" class="chip-t">Workout</text><path d="M733.8 188 L751.8 188" class="e-data" marker-end="url(#gm-ah)"/><rect x="755.828125" y="176" width="82.3" height="24" rx="6" class="chip acc"/><text x="765.8" y="192" class="chip-t">Ejercicio</text><path d="M840.1 188 L858.1 188" class="e-data" marker-end="url(#gm-ah)"/><rect x="862.125" y="176" width="54.6" height="24" rx="6" class="chip acc"/><text x="872.1" y="192" class="chip-t">Serie</text><text x="564" y="222" class="n-body">Cada flecha es una lista: workouts, ejercicios y series</text><g class="badge" data-steps="2"><circle cx="572" cy="122" r="11.5" class="badge-c"/><text x="572" y="126" class="badge-t" text-anchor="middle">2</text></g><path d="M547 178 L469 178" class="e-use" marker-end="url(#gm-ah-g)"/><text x="508" y="170" class="e-label-g" text-anchor="middle">tipos</text><path d="M300 234 L300 273" class="e-data" marker-end="url(#gm-ah)"/><text x="312" y="268" class="e-label">workouts() · cargando() · error()</text><rect x="124" y="274" width="924" height="152" rx="10" class="node main"/><text x="140" y="300" class="n-title">App</text><text x="179.203125" y="300" class="n-sub">app.ts · app.html</text><text x="1032" y="300" class="n-body" text-anchor="end">Guarda el estado y calcula la lista que se ve</text><g class="badge" data-steps="6,8"><rect x="134.0" y="262.5" width="40.0" height="23" rx="11.5" class="badge-c"/><text x="154" y="278" class="badge-t" text-anchor="middle">6 · 8</text></g><text x="140" y="332" class="cap">SIGNALS</text><rect x="220" y="316" width="110.0" height="24" rx="6" class="chip"/><text x="230" y="332" class="chip-t">busqueda = ''</text><rect x="339.984375" y="316" width="123.8" height="24" rx="6" class="chip"/><text x="350.0" y="332" class="chip-t">nivel = 'todos'</text><rect x="473.8125" y="316" width="151.5" height="24" rx="6" class="chip"/><text x="483.8" y="332" class="chip-t">seleccionado = null</text><text x="641.3" y="332" class="n-body">Solo App cambia el estado. Los hijos avisan con @Output.</text><text x="140" y="366" class="cap">COMPUTED</text><rect x="220" y="350" width="137.7" height="24" rx="6" class="chip acc"/><text x="230" y="366" class="chip-t">workoutsFiltrados</text><text x="367.7" y="366" class="n-body">filtra por nombre y nivel con</text><rect x="539.784375" y="350" width="144.6" height="24" rx="6" class="chip use"/><text x="549.8" y="366" class="chip-t">categoriaDeNivel()</text><text x="694.4" y="366" class="n-body">de niveles.ts: 0-1 · 2-3 · 4</text><text x="140" y="400" class="cap">PLANTILLA</text><rect x="220" y="384" width="116.9" height="24" rx="6" class="chip"/><text x="230" y="400" class="chip-t">@if cargando()</text><text x="342.9" y="400" class="n-body">«Cargando…»</text><rect x="450.7578125" y="384" width="130.8" height="24" rx="6" class="chip"/><text x="460.8" y="400" class="chip-t">@else if error()</text><text x="587.5" y="400" class="n-body">mensaje y botón «Reintentar»</text><rect x="785.5765625" y="384" width="54.6" height="24" rx="6" class="chip"/><text x="795.6" y="400" class="chip-t">@else</text><text x="846.2" y="400" class="n-body">las 3 zonas de la pantalla</text><rect x="114" y="476" width="944" height="188" rx="14" class="frame"/><rect x="132" y="654" width="308.9" height="20" rx="10" class="tab"/><text x="144" y="668" class="tab-t">CSS · paso 10 · responsive y accesible · C8</text><rect x="124" y="496" width="116" height="148" rx="10" class="node"/><text x="140" y="522" class="n-title">header</text><text x="140" y="540" class="n-sub">app-header</text><text x="140" y="564" class="n-body">Solo muestra</text><text x="140" y="581" class="n-body">el título de</text><text x="140" y="598" class="n-body">la web</text><g class="badge" data-steps="6"><circle cx="146" cy="496" r="11.5" class="badge-c"/><text x="146" y="500" class="badge-t" text-anchor="middle">6</text></g><rect x="256" y="496" width="230" height="148" rx="10" class="node"/><text x="272" y="522" class="n-title">workout-filter</text><text x="272" y="545" class="n-sub">@Input  nivel, busqueda</text><text x="272" y="562" class="n-sub">@Output nivelCambiado</text><text x="272" y="579" class="n-sub">@Output busquedaCambiada</text><text x="272" y="608" class="n-body">4 botones de nivel</text><text x="272" y="625" class="n-body">y un campo de búsqueda</text><g class="badge" data-steps="6,8"><rect x="266.0" y="484.5" width="40.0" height="23" rx="11.5" class="badge-c"/><text x="286" y="500" class="badge-t" text-anchor="middle">6 · 8</text></g><rect x="502" y="496" width="334" height="148" rx="10" class="node"/><text x="518" y="522" class="n-title">workout-list</text><text x="518" y="543" class="n-sub">@Input  workouts, seleccionado</text><text x="518" y="560" class="n-sub">@Output seleccionar</text><rect x="518" y="570" width="302" height="40" rx="8" class="node card"/><text x="530" y="586" class="n-body-b">workout-card</text><text x="530" y="602" class="n-body">imagen · nombre · nivel · tiempo mm:ss</text><g class="badge" data-steps="7"><circle cx="796" cy="570" r="11.5" class="badge-c"/><text x="796" y="574" class="badge-t" text-anchor="middle">7</text></g><g class="badge" data-steps="9"><circle cx="532" cy="628" r="11.5" class="badge-c"/><text x="532" y="632" class="badge-t" text-anchor="middle">9</text></g><text x="554" y="632" class="n-body">Sin resultados: mensaje informativo</text><g class="badge" data-steps="6,7"><rect x="512.0" y="484.5" width="40.0" height="23" rx="11.5" class="badge-c"/><text x="532" y="500" class="badge-t" text-anchor="middle">6 · 7</text></g><rect x="852" y="496" width="196" height="148" rx="10" class="node"/><text x="868" y="522" class="n-title">workout-detail</text><text x="868" y="543" class="n-sub">@Input  workout</text><text x="868" y="568" class="n-body">Por cada ejercicio:</text><text x="868" y="585" class="n-body">imagen, nombre,</text><text x="868" y="602" class="n-body">descripción y tiempo</text><text x="868" y="628" class="n-body-b">Total de la rutina</text><g class="badge" data-steps="7"><circle cx="874" cy="496" r="11.5" class="badge-c"/><text x="874" y="500" class="badge-t" text-anchor="middle">7</text></g><path d="M341 426 L341 495" class="e-data" marker-end="url(#gm-ah)"/><path d="M401 496 L401 427" class="e-evt" marker-end="url(#gm-ah)"/><rect x="315.0" y="450" width="52" height="18" rx="9" class="pill"/><text x="341" y="462" class="pill-t" text-anchor="middle">@Input</text><rect x="370.0" y="450" width="62" height="18" rx="9" class="pill"/><text x="401" y="462" class="pill-t" text-anchor="middle">@Output</text><path d="M639 426 L639 495" class="e-data" marker-end="url(#gm-ah)"/><path d="M699 496 L699 427" class="e-evt" marker-end="url(#gm-ah)"/><rect x="613.0" y="450" width="52" height="18" rx="9" class="pill"/><text x="639" y="462" class="pill-t" text-anchor="middle">@Input</text><rect x="668.0" y="450" width="62" height="18" rx="9" class="pill"/><text x="699" y="462" class="pill-t" text-anchor="middle">@Output</text><path d="M950 426 L950 495" class="e-data" marker-end="url(#gm-ah)"/><rect x="924.0" y="450" width="52" height="18" rx="9" class="pill"/><text x="950" y="462" class="pill-t" text-anchor="middle">@Input</text><path d="M669 644 L669 694" class="e-use"/><path d="M950 644 L950 694" class="e-use"/><path d="M352 694 L950 694" class="e-use"/><path d="M352 694 L352 737" class="e-use" marker-end="url(#gm-ah-g)"/><path d="M822 694 L822 737" class="e-use" marker-end="url(#gm-ah-g)"/><text x="520" y="687" class="e-label-g" text-anchor="middle">usan estas ayudas</text><rect x="124" y="738" width="456" height="76" rx="10" class="node"/><text x="140" y="764" class="n-title">Pipe duracion</text><text x="242.546875" y="764" class="n-sub">pipes/duracion-pipe.ts</text><rect x="140" y="778" width="96.1" height="24" rx="6" class="chip"/><text x="150" y="794" class="chip-t">322 → 05:22</text><rect x="244.140625" y="778" width="158.4" height="24" rx="6" class="chip"/><text x="254.1" y="794" class="chip-t">'texto' → 5 min 22 s</text><rect x="410.578125" y="778" width="96.1" height="24" rx="6" class="chip"/><text x="420.6" y="794" class="chip-t">+ titlecase</text><g class="badge" data-steps="4"><circle cx="148" cy="738" r="11.5" class="badge-c"/><text x="148" y="742" class="badge-t" text-anchor="middle">4</text></g><rect x="596" y="738" width="452" height="76" rx="10" class="node"/><text x="612" y="764" class="n-title">tiempo.ts</text><text x="684.203125" y="764" class="n-sub">utils/tiempo.ts</text><text x="612" y="785" class="n-body">ejercicio = suma de series + un descanso por serie</text><text x="612" y="802" class="n-body">workout = suma de sus ejercicios (en segundos)</text><g class="badge" data-steps="5"><circle cx="620" cy="738" r="11.5" class="badge-c"/><text x="620" y="742" class="badge-t" text-anchor="middle">5</text></g><rect x="124" y="854" width="164" height="58" rx="10" class="node"/><text x="138" y="879" class="n-title-s">Pruebas</text><text x="138" y="898" class="n-body">valores de la rúbrica</text><g class="badge" data-steps="11"><circle cx="146" cy="854" r="11.5" class="badge-c"/><text x="146" y="858" class="badge-t" text-anchor="middle">11</text></g><path d="M290 883 L312 883" class="e-data" marker-end="url(#gm-ah)"/><rect x="314" y="854" width="164" height="58" rx="10" class="node"/><text x="328" y="879" class="n-title-s">ng build</text><text x="328" y="898" class="n-body">sin errores ni avisos</text><g class="badge" data-steps="12"><circle cx="336" cy="854" r="11.5" class="badge-c"/><text x="336" y="858" class="badge-t" text-anchor="middle">12</text></g><path d="M480 883 L502 883" class="e-data" marker-end="url(#gm-ah)"/><rect x="504" y="854" width="164" height="58" rx="10" class="node"/><text x="518" y="879" class="n-title-s">Máquina virtual</text><text x="518" y="898" class="n-body">F5 sin errores</text><g class="badge" data-steps="12"><circle cx="526" cy="854" r="11.5" class="badge-c"/><text x="526" y="858" class="badge-t" text-anchor="middle">12</text></g><path d="M670 883 L692 883" class="e-data" marker-end="url(#gm-ah)"/><rect x="694" y="854" width="164" height="58" rx="10" class="node"/><text x="708" y="879" class="n-title-s">GitHub</text><text x="708" y="898" class="n-body">README y commits</text><g class="badge" data-steps="12"><circle cx="716" cy="854" r="11.5" class="badge-c"/><text x="716" y="858" class="badge-t" text-anchor="middle">12</text></g><path d="M860 883 L882 883" class="e-data" marker-end="url(#gm-ah)"/><rect x="884" y="854" width="164" height="58" rx="10" class="node"/><text x="898" y="879" class="n-title-s">Classroom</text><text x="898" y="898" class="n-body">zip sin node_modules</text><g class="badge" data-steps="12"><circle cx="906" cy="854" r="11.5" class="badge-c"/><text x="906" y="858" class="badge-t" text-anchor="middle">12</text></g></svg></div>
+    <div class="map-narrow"><ol class="mflow"><li class="ml"><div class="ml-h"><span class="ml-n">Datos</span><span class="ml-s">paso 1</span><span class="pills"><span class="pill">C2</span></span></div><div class="ml-node"><div class="ml-t"><span><code>gimnasio.json</code></span><span class="bd" data-steps="1">1</span></div><p><code>public/data/gimnasio.json</code> · solo lectura.</p><p>6 workouts · niveles 0 a 4 · tiempos en segundos · imágenes por URL.</p></div></li><li class="ml-link data"><span class="ml-g" aria-hidden="true">↓</span><span>HTTP GET · <code>data/gimnasio.json</code></span></li><li class="ml"><div class="ml-h"><span class="ml-n">Servicio</span><span class="ml-s">pasos 2 · 3</span><span class="pills"><span class="pill">C1</span><span class="pill">C2</span></span></div><div class="ml-node"><div class="ml-t"><span><code>WorkoutService</code></span><span class="bd" data-steps="3">3</span></div><p><code>services/workout.service.ts</code></p><p>Lee el JSON una sola vez con <code>HttpClient</code> y guarda en signals: <code>workouts</code>, <code>cargando</code> y <code>error</code>.</p></div><div class="ml-node"><div class="ml-t"><span>Interfaces TypeScript</span><span class="bd" data-steps="2">2</span></div><p><code>Gimnasio</code> → <code>Workout</code> → <code>Ejercicio</code> → <code>Serie</code>. Cada flecha es una lista: <code>workouts</code>, <code>ejercicios</code> y <code>series</code>. Dan forma (tipos) a los datos del servicio.</p></div></li><li class="ml-link data"><span class="ml-g" aria-hidden="true">↓</span><span><code>workouts()</code> · <code>cargando()</code> · <code>error()</code></span></li><li class="ml"><div class="ml-h"><span class="ml-n">Estado</span><span class="ml-s">pasos 6 · 8</span><span class="pills"><span class="pill">C1</span><span class="pill">C5</span><span class="pill">C6</span></span></div><div class="ml-node"><div class="ml-t"><span><code>App</code></span><span class="bd" data-steps="6,8">6 · 8</span></div><p>Signals: <code>busqueda</code>, <code>nivel</code> y <code>seleccionado</code>. Solo <code>App</code> cambia el estado.</p><p><code>workoutsFiltrados = computed(...)</code>: filtra por nombre (en minúsculas) y por nivel con <code>categoriaDeNivel()</code> (0-1 · 2-3 · 4).</p><p>Plantilla: <code>@if cargando()</code> muestra «Cargando…»; <code>@else if error()</code> muestra el mensaje y «Reintentar»; si no, las 3 zonas.</p></div></li><li class="ml-link evt"><span class="ml-g" aria-hidden="true">↕</span><span><code>@Input</code>: los datos bajan · <code>@Output</code>: los avisos suben</span></li><li class="ml"><div class="ml-h"><span class="ml-n">Pantalla</span><span class="ml-s">pasos 6 a 10</span><span class="pills"><span class="pill">C1</span><span class="pill">C3</span><span class="pill">C4</span><span class="pill">C7</span><span class="pill">C8</span><span class="pill">C9</span></span></div><div class="ml-node"><div class="ml-t"><span><code>header</code></span><span class="bd" data-steps="6">6</span></div><p>Solo muestra el título de la web.</p></div><div class="ml-node"><div class="ml-t"><span><code>workout-filter</code></span><span class="bd" data-steps="6,8">6 · 8</span></div><p><code>@Input</code> nivel, busqueda · <code>@Output</code> nivelCambiado, busquedaCambiada.</p><p>4 botones de nivel y un campo de búsqueda.</p></div><div class="ml-node"><div class="ml-t"><span><code>workout-list</code></span><span class="bd" data-steps="6,7">6 · 7</span></div><p><code>@Input</code> workouts, seleccionado · <code>@Output</code> seleccionar.</p><p>Una <code>workout-card</code> por rutina: imagen, nombre, nivel y tiempo mm:ss.</p><p>Si no hay rutinas, muestra un mensaje informativo (paso 9).</p></div><div class="ml-node"><div class="ml-t"><span><code>workout-detail</code></span><span class="bd" data-steps="7">7</span></div><p><code>@Input</code> workout. Por cada ejercicio: imagen, nombre, descripción y tiempo. Al final, el total de la rutina.</p></div><div class="ml-node"><div class="ml-t"><span>Estilos CSS</span><span class="bd" data-steps="10">10</span></div><p>Responsive (1 columna a 375 px), imágenes con su proporción, <code>lang</code>, <code>label</code>, <code>alt</code> y foco visible.</p></div></li><li class="ml-link use"><span class="ml-g" aria-hidden="true">⋮</span><span><code>header</code>, <code>workout-list</code> y <code>workout-detail</code> usan las ayudas</span></li><li class="ml"><div class="ml-h"><span class="ml-n">Ayudas</span><span class="ml-s">pasos 4 · 5</span><span class="pills"><span class="pill">C4</span><span class="pill">C7</span></span></div><div class="ml-node"><div class="ml-t"><span>Pipe <code>duracion</code></span><span class="bd" data-steps="4">4</span></div><p><code>322</code> → <code>05:22</code> · <code>95</code> → <code>01:35</code> · con <code>'texto'</code> → <code>5 min 22 s</code>. Además, <code>titlecase</code>, que ya trae Angular.</p></div><div class="ml-node"><div class="ml-t"><span><code>tiempo.ts</code></span><span class="bd" data-steps="5">5</span></div><p>Ejercicio = suma de series + un descanso por serie. Workout = suma de sus ejercicios, en segundos.</p></div></li><li class="ml"><div class="ml-h"><span class="ml-n">Entrega</span><span class="ml-s">pasos 11 · 12</span><span class="pills"><span class="pill">C10</span></span></div><div class="ml-node"><div class="ml-t"><span>Pruebas con la rúbrica</span><span class="bd" data-steps="11">11</span></div><p>Network, «Slow 4G», 375 px y teclado.</p></div><div class="ml-node"><div class="ml-t"><span><code>ng build</code>, máquina virtual, GitHub y Classroom</span><span class="bd" data-steps="12">12</span></div><p><code>ng build</code> sin errores · web publicada con F5 sin errores · README y commits · zip sin <code>node_modules</code>.</p></div></li></ol></div>
+    <figcaption>De arriba abajo: el JSON llega al servicio, el servicio da los datos a <code>App</code> y <code>App</code> los reparte a la pantalla. Los datos bajan con <code>@Input</code> y los avisos suben con <code>@Output</code>. Cada número es un paso de la hoja de ruta; cada <b>C</b> es un criterio de la rúbrica.</figcaption>
+  </figure>
+</div></section>
+<section class="sec" id="pantalla"><div class="wrap">
+  <header class="sec-h"><p class="label">Pantalla</p><h2>Una página, tres zonas</h2><p class="sec-lead">La web es una sola página: no hay otras rutas, así que F5 nunca falla. En escritorio se ven tres zonas. En móvil se apilan en una columna.</p></header>
+  <figure class="fig">
+    
+<div class="wire-body">
+  <div class="wf-desk" role="img" aria-label="Esquema de escritorio. Arriba, la cabecera con el título. Debajo, tres zonas: a la izquierda el filtro por nivel y la búsqueda; en el centro la lista de rutinas en tarjetas, con una elegida; a la derecha el detalle de la rutina elegida, con sus ejercicios y el tiempo total.">
+    <p class="wf-cap">Escritorio · desde 1000 px</p>
+    <div class="wf-grid">
+      <div class="z z-head"><span class="z-tag">header</span><b class="z-logo">Gym<i>App</i></b></div>
+      <div class="z z-filter"><span class="z-tag">workout-filter</span><span class="z-crit">C5 · C6</span>
+        <div class="sk-btns"><span class="sk-btn on">Todos</span><span class="sk-btn">Principiante</span><span class="sk-btn">Intermedio</span><span class="sk-btn">Avanzado</span></div>
+        <div class="sk-input">Buscar rutina…</div></div>
+      <div class="z z-list"><span class="z-tag">workout-list</span><span class="z-crit">C3 · C9</span>
+        <p class="sk-count">6 rutinas</p><div class="sk-cards"><div class="sk-card"><span class="sk-img"></span><b>Full Body Beginner</b><span class="sk-meta"><span>Principiante</span><span>08:45</span></span></div><div class="sk-card"><span class="sk-img"></span><b>Cardio HIIT</b><span class="sk-meta"><span>Intermedio</span><span>08:30</span></span></div><div class="sk-card"><span class="sk-img"></span><b>Advanced Strength</b><span class="sk-meta"><span>Avanzado</span><span>19:20</span></span></div><div class="sk-card sel"><span class="sk-img"></span><b>Pilates Core sesión</b><span class="sk-meta"><span>Intermedio</span><span>07:50</span></span></div></div></div>
+      <div class="z z-detail"><span class="z-tag">workout-detail</span><span class="z-crit">C3 · C4 · C7</span>
+        <b class="sk-h">Pilates Core sesión</b><p class="sk-total">Total: <b>07:50</b></p>
+        <div class="sk-ex"><span class="sk-th"></span><span>Plank abdominal</span><em>05:20</em></div>
+        <div class="sk-ex"><span class="sk-th"></span><span>Glute bridge</span><em>02:30</em></div></div>
+    </div>
+  </div>
+  <div class="wf-mob" role="img" aria-label="Esquema de móvil, 375 píxeles. Todo en una columna: cabecera, filtro con búsqueda, lista de tarjetas una debajo de otra y, al final, el detalle de la rutina elegida.">
+    <p class="wf-cap">Móvil · 375 px · una columna</p>
+    <div class="phone">
+      <div class="z z-head"><span class="z-tag">header</span><b class="z-logo">Gym<i>App</i></b></div>
+      <div class="z"><span class="z-tag">workout-filter</span>
+        <div class="sk-btns"><span class="sk-btn on">Todos</span><span class="sk-btn">Principiante</span><span class="sk-btn">Intermedio</span><span class="sk-btn">Avanzado</span></div>
+        <div class="sk-input">Buscar rutina…</div></div>
+      <div class="z"><span class="z-tag">workout-list</span><div class="sk-cards"><div class="sk-card"><span class="sk-img"></span><b>Cardio HIIT</b><span class="sk-meta"><span>Intermedio</span><span>08:30</span></span></div><div class="sk-card sel"><span class="sk-img"></span><b>Pilates Core sesión</b><span class="sk-meta"><span>Intermedio</span><span>07:50</span></span></div></div></div>
+      <div class="z"><span class="z-tag">workout-detail</span>
+        <b class="sk-h">Pilates Core sesión</b><p class="sk-total">Total: <b>07:50</b></p>
+        <div class="sk-ex"><span class="sk-th"></span><span>Plank abdominal</span><em>05:20</em></div></div>
+    </div>
+  </div>
+</div>
+    <ul class="zones" aria-label="Zonas de la pantalla"><li><span class="zn">Cabecera</span><span><code>header</code></span><span>Muestra el título «GymApp».</span><span class="pills"><span class="pill">C8</span></span></li><li><span class="zn">Filtro</span><span><code>workout-filter</code></span><span>Cuatro botones de nivel y el campo de búsqueda por nombre.</span><span class="pills"><span class="pill">C5</span><span class="pill">C6</span></span></li><li><span class="zn">Lista</span><span><code>workout-list</code></span><span>Una tarjeta (<code>workout-card</code>) por rutina. Si no hay ninguna, un mensaje.</span><span class="pills"><span class="pill">C3</span><span class="pill">C9</span></span></li><li><span class="zn">Detalle</span><span><code>workout-detail</code></span><span>Los ejercicios de la rutina elegida y su tiempo total.</span><span class="pills"><span class="pill">C3</span><span class="pill">C4</span><span class="pill">C7</span></span></li><li><span class="zn">Carga</span><span><code>App</code></span><span>«Cargando…» al empezar y un mensaje con «Reintentar» si falla.</span><span class="pills"><span class="pill">C2</span></span></li></ul>
+    <figcaption>Lo que ve el usuario. En escritorio hay tres zonas. A 375 px las zonas se ponen una debajo de otra y no hay scroll horizontal (criterio C8). Los nombres de las rutinas y los tiempos son los de <code>gimnasio.json</code>.</figcaption>
+  </figure>
+  <figure class="fig">
+    <ol class="chg"><li><span class="n">1</span><b>Escribes en el buscador</b><p>El navegador lanza el evento <code>input</code> del campo.</p></li><li class="a" aria-hidden="true"><span class="ah">→</span></li><li><span class="n">2</span><b><code>workout-filter</code> avisa</b><p><code>busquedaCambiada.emit(caja.value)</code></p></li><li class="a" aria-hidden="true"><span class="ah">→</span></li><li><span class="n">3</span><b><code>App</code> guarda el texto</b><p><code>busqueda.set($event)</code></p></li><li class="a" aria-hidden="true"><span class="ah">→</span></li><li><span class="n">4</span><b><code>computed</code> recalcula</b><p><code>workoutsFiltrados</code> mira el nombre (en minúsculas) y el nivel.</p></li><li class="a" aria-hidden="true"><span class="ah">→</span></li><li><span class="n">5</span><b><code>workout-list</code> se dibuja</b><p>Una tarjeta por rutina. Si no hay ninguna, sale el mensaje.</p></li></ol>
+    <figcaption>Del teclado a la lista. Los botones de nivel hacen lo mismo con <code>nivelCambiado</code>. Como todo pasa por <code>computed()</code>, la lista cambia al instante y el filtro y la búsqueda funcionan juntos (C5, C6 y C9).</figcaption>
+  </figure>
+</div></section>
+<section class="sec" id="pasos"><div class="wrap">
+  <header class="sec-h"><p class="label">Hoja de ruta</p><h2>Del paso 0 a la entrega</h2><p class="sec-lead">Trece pasos, en orden. Cada paso dice qué hacer, en qué archivos y cómo comprobar que está bien. Marcad las casillas cuando lo hayáis probado.</p></header>
+  <div class="tools">
+    <button class="btn" type="button" id="open-all">Abrir todos</button>
+    <button class="btn" type="button" id="close-all">Cerrar todos</button>
+    <button class="btn" type="button" id="reset">Volver al estado de la guía</button>
+    <p class="note" id="t-checks">14 de 52 casillas marcadas</p>
+  </div>
+  <p class="note" style="font-size:.88rem;color:var(--ink-2);max-width:72ch">Las casillas se guardan solo en este navegador: cada persona tiene las suyas. Para el estado del equipo usad Trello. Los pasos con todo marcado salen cerrados; los demás, abiertos.</p>
+  <div class="phase">
+    <div class="phase-h"><span class="phase-k">Fase A</span><h3>Base y datos</h3><span class="ml-s">Pasos 0 y 1</span><p class="phase-d">Un proyecto que arranca y los datos listos para leer.</p></div>
+    <ol class="steps" start="0">
+<li class="step" id="paso-0" data-step="0" data-state="done">
+  <span class="num" aria-hidden="true">0</span>
+  <details class="card">
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 0: </span>Preparar el proyecto</span><span class="pills"><span class="pill" title="Organización · 15 %">C1</span><span class="pill" title="Publicación y documentación · 5 %">C10</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Hecho</span><span class="count" data-role="count">3/3</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Un proyecto Angular limpio que arranca sin errores: <code>lang="es"</code>, sin router (es una sola página) y sin archivos que sobren.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/</code><code>index.html</code><code>main.ts</code><code>app/app.config.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C1 · Organización · 15 %</span><span class="pill">C10 · Publicación y documentación · 5 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s0c0" data-check data-step="0" checked><span><code class="nw">npx ng serve</code> arranca y la web abre en http://localhost:4200 sin errores.</span></label><label><input type="checkbox" id="s0c1" data-check data-step="0" checked><span><code>index.html</code> tiene <code>lang="es"</code> y <code>&lt;app-root&gt;</code>.</span></label><label><input type="checkbox" id="s0c2" data-check data-step="0" checked><span>No hay router ni archivos <code>.spec.ts</code> que sobren.</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-1" data-step="1" data-state="doing">
+  <span class="num" aria-hidden="true">1</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 1: </span>gimnasio.json</span><span class="pills"><span class="pill" title="Carga de datos · 10 %">C2</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">En curso</span><span class="count" data-role="count">3/5</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Completar <code>gimnasio.json</code>: 6 workouts de nivel 0 a 4. Cada workout lleva ejercicios (con su <code>descanso</code>) y series (con su <code>duracion</code>). Los tiempos van en segundos y las imágenes son URL.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">public/data/</code><code>gimnasio.json</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C2 · Carga de datos · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s1c0" data-check data-step="1" checked><span>El JSON está en <code>public/data/</code> y se abre en el navegador (<code>/data/gimnasio.json</code>).</span></label><label><input type="checkbox" id="s1c1" data-check data-step="1" checked><span>Es JSON válido: comillas dobles, sin coma al final y sin comentarios.</span></label><label><input type="checkbox" id="s1c2" data-check data-step="1" checked><span>Hay 6 workouts de nivel 0 a 4: 2 principiantes, 3 intermedios y 1 avanzado.</span></label><label><input type="checkbox" id="s1c3" data-check data-step="1"><span>Todas las imágenes del JSON cargan en el navegador.</span></label><label><input type="checkbox" id="s1c4" data-check data-step="1"><span>Los nombres de los campos están acordados con el equipo de escritorio.</span></label></fieldset>
+    </div>
+  </details>
+</li></ol>
+  </div>
+  <div class="phase">
+    <div class="phase-h"><span class="phase-k">Fase B</span><h3>Datos y lógica</h3><span class="ml-s">Pasos 2 a 5</span><p class="phase-d">Todavía sin pantalla: la forma de los datos, el servicio, el pipe y el tiempo.</p></div>
+    <ol class="steps" start="2">
+<li class="step" id="paso-2" data-step="2" data-state="done">
+  <span class="num" aria-hidden="true">2</span>
+  <details class="card">
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 2: </span>Interfaces</span><span class="pills"><span class="pill" title="Organización · 15 %">C1</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Hecho</span><span class="count" data-role="count">3/3</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Una interfaz por archivo, con la misma forma que el JSON: <code>Serie</code>, <code>Ejercicio</code>, <code>Workout</code> y <code>Gimnasio</code>. Sin <code>any</code>.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/models/</code><code>serie.ts</code><code>ejercicio.ts</code><code>workout.ts</code><code>gimnasio.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C1 · Organización · 15 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s2c0" data-check data-step="2" checked><span>Hay una interfaz por archivo: <code>Serie</code>, <code>Ejercicio</code>, <code>Workout</code> y <code>Gimnasio</code>.</span></label><label><input type="checkbox" id="s2c1" data-check data-step="2" checked><span>El campo se llama <code>series</code> (plural), igual que en el JSON.</span></label><label><input type="checkbox" id="s2c2" data-check data-step="2" checked><span>No hay errores rojos en VS Code ni ningún <code>any</code>.</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-3" data-step="3" data-state="doing">
+  <span class="num" aria-hidden="true">3</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 3: </span>Servicio con HttpClient</span><span class="pills"><span class="pill" title="Carga de datos · 10 %">C2</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">En curso</span><span class="count" data-role="count">2/4</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que"><code>WorkoutService</code> lee el JSON una sola vez con <code>HttpClient</code> y guarda <code>workouts</code>, <code>cargando</code> y <code>error</code> en signals. Todos los componentes usan este servicio.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/</code><code>services/workout.service.ts</code><code>app.config.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C2 · Carga de datos · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s3c0" data-check data-step="3" checked><span><code>provideHttpClient()</code> está en <code>app.config.ts</code>.</span></label><label><input type="checkbox" id="s3c1" data-check data-step="3" checked><span>La URL es <code>data/gimnasio.json</code>, sin <code>/</code> al principio.</span></label><label><input type="checkbox" id="s3c2" data-check data-step="3"><span>En DevTools, pestaña Network: <code>gimnasio.json</code> responde 200.</span></label><label><input type="checkbox" id="s3c3" data-check data-step="3"><span>Si cambias el nombre del JSON, sale el mensaje de error.</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-4" data-step="4" data-state="doing">
+  <span class="num" aria-hidden="true">4</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 4: </span>Pipes</span><span class="pills"><span class="pill" title="Pipes · 10 %">C4</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">En curso</span><span class="count" data-role="count">2/3</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Un pipe propio, <code>duracion</code>, que convierte segundos en mm:ss. Además, pipes de Angular como <code>titlecase</code>. Cada pipe se añade en <code>imports</code> del componente que lo usa.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/pipes/</code><code>duracion-pipe.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C4 · Pipes · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s4c0" data-check data-step="4" checked><span>El pipe <code>duracion</code> existe y está en <code>imports</code> del componente que lo usa.</span></label><label><input type="checkbox" id="s4c1" data-check data-step="4" checked><span>Los pipes de Angular que se usan también están en <code>imports</code> (si no, error NG8004).</span></label><label><input type="checkbox" id="s4c2" data-check data-step="4"><span>Se ve 322 → 05:22 · 227 → 03:47 · 95 → 01:35 · 5 → 00:05.</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-5" data-step="5" data-state="doing">
+  <span class="num" aria-hidden="true">5</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 5: </span>Tiempo total</span><span class="pills"><span class="pill" title="Tiempo total · 10 %">C7</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">En curso</span><span class="count" data-role="count">1/2</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Dos funciones: el tiempo de un ejercicio es la suma de sus series más un descanso por serie; el de un workout es la suma de sus ejercicios. Devuelven segundos.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/utils/</code><code>tiempo.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C7 · Tiempo total · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s5c0" data-check data-step="5" checked><span><code>tiempo.ts</code> tiene <code>calcularTiempoEjercicio</code> y <code>calcularTiempoWorkout</code>.</span></label><label><input type="checkbox" id="s5c1" data-check data-step="5"><span>Totales: 08:45 · 08:30 · 19:20 · 07:45 · 08:15 · 07:50. Sentadillas: 03:45.</span></label></fieldset>
+    </div>
+  </details>
+</li></ol>
+  </div>
+  <div class="phase">
+    <div class="phase-h"><span class="phase-k">Fase C</span><h3>Pantalla</h3><span class="ml-s">Pasos 6 a 9</span><p class="phase-d">Componentes, selección de rutina, filtro, búsqueda y mensaje sin resultados.</p></div>
+    <ol class="steps" start="6">
+<li class="step" id="paso-6" data-step="6" data-state="todo">
+  <span class="num" aria-hidden="true">6</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 6: </span>Componentes y comunicación</span><span class="pills"><span class="pill" title="Organización · 15 %">C1</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/4</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Cinco componentes, cada uno con una sola función. <code>App</code> guarda el estado (<code>busqueda</code>, <code>nivel</code>, <code>seleccionado</code>). Los datos bajan con <code>@Input</code> y los avisos suben con <code>@Output</code>.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/</code><code>app.ts</code><code>app.html</code><code>components/header</code><code>components/workout-filter</code><code>components/workout-list</code><code>components/workout-card</code><code>components/workout-detail</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C1 · Organización · 15 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s6c0" data-check data-step="6"><span>Existen <code>header</code>, <code>workout-filter</code>, <code>workout-list</code>, <code>workout-card</code> y <code>workout-detail</code>.</span></label><label><input type="checkbox" id="s6c1" data-check data-step="6"><span><code>App</code> guarda <code>busqueda</code>, <code>nivel</code> y <code>seleccionado</code> en signals; los hijos no guardan estado.</span></label><label><input type="checkbox" id="s6c2" data-check data-step="6"><span>Los datos bajan con <code>@Input</code> y los avisos suben con <code>@Output</code>.</span></label><label><input type="checkbox" id="s6c3" data-check data-step="6"><span>La página muestra todas las zonas y las 6 rutinas (aunque todavía sin estilos).</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-7" data-step="7" data-state="todo">
+  <span class="num" aria-hidden="true">7</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 7: </span>Selección y ejercicios</span><span class="pills"><span class="pill" title="Selección y ejercicios · 15 %">C3</span><span class="pill" title="Pipes · 10 %">C4</span><span class="pill" title="Tiempo total · 10 %">C7</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/4</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Al pulsar una tarjeta, el detalle enseña los ejercicios de esa rutina: imagen, nombre, descripción y tiempo. La tarjeta elegida se ve marcada.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/components/</code><code>workout-card/</code><code>workout-list/</code><code>workout-detail/</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C3 · Selección y ejercicios · 15 %</span><span class="pill">C4 · Pipes · 10 %</span><span class="pill">C7 · Tiempo total · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s7c0" data-check data-step="7"><span>Al pulsar una tarjeta, el detalle muestra los ejercicios de esa rutina.</span></label><label><input type="checkbox" id="s7c1" data-check data-step="7"><span>Cada ejercicio tiene imagen, nombre, descripción y tiempo en mm:ss.</span></label><label><input type="checkbox" id="s7c2" data-check data-step="7"><span>Pilates Core sesión: Plank abdominal 05:20 · Glute bridge 02:30 · total 07:50.</span></label><label><input type="checkbox" id="s7c3" data-check data-step="7"><span>La tarjeta elegida se ve marcada (no solo con color) y se elige también con Tab y Enter.</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-8" data-step="8" data-state="todo">
+  <span class="num" aria-hidden="true">8</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 8: </span>Filtro por nivel y búsqueda</span><span class="pills"><span class="pill" title="Filtro por nivel · 10 %">C5</span><span class="pill" title="Búsqueda · 10 %">C6</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/4</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">En <code>App</code>, <code>workoutsFiltrados = computed(...)</code> junta el filtro por nivel y la búsqueda por nombre. Principiante es 0-1, Intermedio 2-3 y Avanzado 4. La búsqueda no distingue mayúsculas.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/</code><code>app.ts</code><code>components/workout-filter/</code><code>utils/niveles.ts</code><code>models/nivel.ts</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C5 · Filtro por nivel · 10 %</span><span class="pill">C6 · Búsqueda · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s8c0" data-check data-step="8"><span>Filtro: Principiante 2 · Intermedio 3 · Avanzado 1 · Todos 6.</span></label><label><input type="checkbox" id="s8c1" data-check data-step="8"><span><code>core</code>, <code>CORE</code> y <code>Core</code> dan las mismas 2 rutinas.</span></label><label><input type="checkbox" id="s8c2" data-check data-step="8"><span>Intermedio + <code>core</code> da 2 rutinas: filtro y búsqueda funcionan a la vez.</span></label><label><input type="checkbox" id="s8c3" data-check data-step="8"><span>La lista cambia al escribir, sin pulsar ningún botón (<code>computed()</code>).</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-9" data-step="9" data-state="todo">
+  <span class="num" aria-hidden="true">9</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 9: </span>Sin resultados</span><span class="pills"><span class="pill" title="Sin resultados · 5 %">C9</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/3</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Un mensaje claro cuando la lista filtrada está vacía. Sirve para búsqueda sola, filtro solo o los dos juntos.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/app/components/workout-list/</code><code>workout-list.html</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C9 · Sin resultados · 5 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s9c0" data-check data-step="9"><span>Avanzado + <code>kardio</code> muestra «No hay rutinas que coincidan…».</span></label><label><input type="checkbox" id="s9c1" data-check data-step="9"><span>Principiante + <code>core</code> también muestra el mensaje.</span></label><label><input type="checkbox" id="s9c2" data-check data-step="9"><span>El contador dice «0 rutinas» y, al borrar la búsqueda, vuelven las tarjetas.</span></label></fieldset>
+    </div>
+  </details>
+</li></ol>
+  </div>
+  <div class="phase">
+    <div class="phase-h"><span class="phase-k">Fase D</span><h3>Diseño y calidad</h3><span class="ml-s">Pasos 10 y 11</span><p class="phase-d">Que se vea bien en cualquier pantalla y que todo esté probado.</p></div>
+    <ol class="steps" start="10">
+<li class="step" id="paso-10" data-step="10" data-state="todo">
+  <span class="num" aria-hidden="true">10</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 10: </span>Diseño responsive y accesibilidad</span><span class="pills"><span class="pill" title="Diseño y usabilidad · 10 %">C8</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/5</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">CSS con tres zonas en escritorio (desde 1000 px) y una columna en móvil. Imágenes con su proporción. <code>lang</code>, <code>label</code>, <code>alt</code>, botones reales y foco visible.</p>
+      <div class="row"><span class="lbl">Dónde</span><code class="base">src/</code><code>styles.css</code><code>app/app.css</code><code>app/components/*/*.css</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C8 · Diseño y usabilidad · 10 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s10c0" data-check data-step="10"><span>A 375 px hay una sola columna y no hay scroll horizontal.</span></label><label><input type="checkbox" id="s10c1" data-check data-step="10"><span>En escritorio (desde 1000 px) se ven 3 zonas: filtro, lista y detalle.</span></label><label><input type="checkbox" id="s10c2" data-check data-step="10"><span>Las imágenes salen de las URL del JSON, con tamaño adecuado y su proporción (<code class="nw">object-fit: cover</code>).</span></label><label><input type="checkbox" id="s10c3" data-check data-step="10"><span>Con Tab se recorren filtros, búsqueda y tarjetas, y se ve dónde está el foco.</span></label><label><input type="checkbox" id="s10c4" data-check data-step="10"><span><code>lang</code>, <code>label</code>, <code>alt</code> y botones reales; el texto se lee bien (contraste).</span></label></fieldset>
+    </div>
+  </details>
+</li>
+<li class="step" id="paso-11" data-step="11" data-state="todo">
+  <span class="num" aria-hidden="true">11</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 11: </span>Pruebas con los valores de la rúbrica</span><span class="pills"><span class="pill" title="Carga de datos · 10 %">C2</span><span class="pill" title="Filtro por nivel · 10 %">C5</span><span class="pill" title="Búsqueda · 10 %">C6</span><span class="pill" title="Diseño y usabilidad · 10 %">C8</span><span class="pill" title="Sin resultados · 5 %">C9</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/6</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que">Repasar a mano todo lo que va a probar el profesor, con vuestro JSON y con las herramientas del navegador (DevTools).</p>
+      <div class="row"><span class="lbl">Herramientas</span><code>DevTools · Network</code><code>Slow 4G</code><code>375 px</code><code>Tab y Enter</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C2 · Carga de datos · 10 %</span><span class="pill">C5 · Filtro por nivel · 10 %</span><span class="pill">C6 · Búsqueda · 10 %</span><span class="pill">C8 · Diseño y usabilidad · 10 %</span><span class="pill">C9 · Sin resultados · 5 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s11c0" data-check data-step="11"><span>Network: <code>gimnasio.json</code> responde 200. Con el JSON renombrado, sale el error y el botón «Reintentar».</span></label><label><input type="checkbox" id="s11c1" data-check data-step="11"><span>Con «Slow 4G» se ve «Cargando…».</span></label><label><input type="checkbox" id="s11c2" data-check data-step="11"><span>Filtros 2 / 3 / 1 / 6 y búsqueda <code>core</code> coinciden con vuestro JSON.</span></label><label><input type="checkbox" id="s11c3" data-check data-step="11"><span>Tiempos: 08:45 · 08:30 · 19:20 · 07:45 · 08:15 · 07:50.</span></label><label><input type="checkbox" id="s11c4" data-check data-step="11"><span>A 375 px y con teclado (Tab y Enter) todo funciona.</span></label><label><input type="checkbox" id="s11c5" data-check data-step="11"><span>La consola del navegador no muestra errores.</span></label></fieldset>
+    </div>
+  </details>
+</li></ol>
+  </div>
+  <div class="phase">
+    <div class="phase-h"><span class="phase-k">Fase E</span><h3>Entrega</h3><span class="ml-s">Paso 12</span><p class="phase-d">Compilar, publicar en la máquina virtual, documentar y entregar.</p></div>
+    <ol class="steps" start="12">
+<li class="step" id="paso-12" data-step="12" data-state="todo">
+  <span class="num" aria-hidden="true">12</span>
+  <details class="card" open>
+    <summary>
+      <span class="st-main"><span class="st-title"><span class="vh">Paso 12: </span>Publicar y documentar</span><span class="pills"><span class="pill" title="Publicación y documentación · 5 %">C10</span></span></span>
+      <span class="st-meta"><span class="state" data-role="state">Por hacer</span><span class="count" data-role="count">0/6</span></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="body">
+      <p class="que"><code class="nw">ng build</code> sin errores, publicar <code>dist/gymapp-web/browser</code> en el servidor web de la máquina virtual, README completo y commits en GitHub. Si publicáis en una subcarpeta, compilad con <code class="nw">--base-href /carpeta/</code>.</p>
+      <div class="row"><span class="lbl">Dónde</span><span class="muted">En la raíz del proyecto:</span><code>README.md</code><code>dist/gymapp-web/browser</code></div>
+      <div class="row"><span class="lbl">Rúbrica</span><span class="crit-full"><span class="pill">C10 · Publicación y documentación · 5 %</span></span></div>
+      <fieldset class="checks"><legend class="lbl">Comprobar</legend><label><input type="checkbox" id="s12c0" data-check data-step="12"><span><code class="nw">npx ng build</code> termina sin errores ni avisos.</span></label><label><input type="checkbox" id="s12c1" data-check data-step="12"><span>La web publicada en la máquina virtual carga y F5 no da error.</span></label><label><input type="checkbox" id="s12c2" data-check data-step="12"><span>El README explica qué es, cómo ejecutarla y la estructura, y trae capturas.</span></label><label><input type="checkbox" id="s12c3" data-check data-step="12"><span>GitHub tiene commits con mensajes claros (por ejemplo <code class="nw">feat: filtro por nivel</code>).</span></label><label><input type="checkbox" id="s12c4" data-check data-step="12"><span>El zip para Classroom no incluye <code>node_modules</code>, <code>.angular</code> ni <code>dist</code>.</span></label><label><input type="checkbox" id="s12c5" data-check data-step="12"><span>Estáis listos para mostrarla en clase: filtro, búsqueda y detalle funcionan en la web publicada.</span></label></fieldset>
+    </div>
+  </details>
+</li></ol>
+  </div>
+</div></section>
+<section class="sec" id="rubrica"><div class="wrap">
+  <header class="sec-h"><p class="label">Rúbrica</p><h2>Dónde están los puntos</h2><p class="sec-lead">Diez criterios que suman 100 %. Aquí ves qué mirará el profesor, qué dice el enunciado y en qué pasos lo cumplís.</p></header>
+  <ul class="weights" aria-hidden="true"><li style="--w:15" title="Organización · 15 %">C1</li><li style="--w:10" title="Carga de datos · 10 %">C2</li><li style="--w:15" title="Selección y ejercicios · 15 %">C3</li><li style="--w:10" title="Pipes · 10 %">C4</li><li style="--w:10" title="Filtro por nivel · 10 %">C5</li><li style="--w:10" title="Búsqueda · 10 %">C6</li><li style="--w:10" title="Tiempo total · 10 %">C7</li><li style="--w:10" title="Diseño y usabilidad · 10 %">C8</li><li style="--w:5" title="Sin resultados · 5 %">C9</li><li style="--w:5" title="Publicación y documentación · 5 %">C10</li></ul>
+  <p class="weights-note">Cada tramo es un criterio de la rúbrica, con su peso. En total son 100 %. Pulsad un paso para ir a él.</p>
+  <ol class="rub">
+    <li>
+      <div class="rn"><span class="cid">C1</span><span class="cname">Organización</span></div>
+      <div class="wt"><b>15 %</b><div class="bar" style="--w:15"><i></i></div></div>
+      <div class="look"><p>Interfaces TypeScript y componentes con una función cada uno. Carpetas ordenadas y sin <code>any</code>.</p><p class="quote"><span class="lbl">Enunciado</span> <q>crear interfaces TypeScript y estructurar la aplicación mediante componentes</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-0">Paso 0</button><button type="button" data-goto="paso-2">Paso 2</button><button type="button" data-goto="paso-6">Paso 6</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C2</span><span class="cname">Carga de datos</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Los datos salen del JSON con <code>HttpClient</code>. Se ve «Cargando…» y un mensaje si falla.</p><p class="quote"><span class="lbl">Enunciado</span> <q>consultar las rutinas de entrenamiento de un gimnasio a partir de los datos del fichero <code>gimnasio.json</code></q></p></div>
+      <div class="go"><button type="button" data-goto="paso-1">Paso 1</button><button type="button" data-goto="paso-3">Paso 3</button><button type="button" data-goto="paso-11">Paso 11</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C3</span><span class="cname">Selección y ejercicios</span></div>
+      <div class="wt"><b>15 %</b><div class="bar" style="--w:15"><i></i></div></div>
+      <div class="look"><p>Al elegir una rutina se ven sus ejercicios con imagen, nombre, descripción y tiempo. Se ve cuál está elegida.</p><p class="quote"><span class="lbl">Enunciado</span> <q>al seleccionar una rutina, mostrar sus ejercicios con imagen, nombre, descripción y tiempo de realización</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-7">Paso 7</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C4</span><span class="cname">Pipes</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Pipes que mejoran lo que se ve: el tiempo en mm:ss (propio) y los textos (de Angular).</p><p class="quote"><span class="lbl">Enunciado</span> <q>utilizando pipes para mejorar la visualización</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-4">Paso 4</button><button type="button" data-goto="paso-7">Paso 7</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C5</span><span class="cname">Filtro por nivel</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Principiante (0-1), Intermedio (2-3), Avanzado (4) y Todos, con <code>computed()</code>. Funciona junto con la búsqueda.</p><p class="quote"><span class="lbl">Enunciado</span> <q>permite filtrar las rutinas por nivel principiante, intermedio, avanzado o mostrar todas</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-8">Paso 8</button><button type="button" data-goto="paso-11">Paso 11</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C6</span><span class="cname">Búsqueda</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Por nombre o parte de él, sin distinguir mayúsculas. Al instante y junto con el filtro.</p><p class="quote"><span class="lbl">Enunciado</span> <q>buscar rutinas por su nombre o parte de él, sin distinguir entre mayúsculas y minúsculas</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-8">Paso 8</button><button type="button" data-goto="paso-11">Paso 11</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C7</span><span class="cname">Tiempo total</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Suma de las series más un descanso por serie. Formato fácil de leer (05:22).</p><p class="quote"><span class="lbl">Enunciado</span> <q>calcular y mostrar la duración estimada de cada rutina sumando el tiempo de todos sus ejercicios</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-5">Paso 5</button><button type="button" data-goto="paso-7">Paso 7</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C8</span><span class="cname">Diseño y usabilidad</span></div>
+      <div class="wt"><b>10 %</b><div class="bar" style="--w:10"><i></i></div></div>
+      <div class="look"><p>Responsive (1 columna a 375 px, sin scroll horizontal), imágenes con su proporción, <code>lang</code>, <code>label</code>, <code>alt</code> y teclado.</p><p class="quote"><span class="lbl">Enunciado</span> <q>crear una interfaz clara, organizada, responsive y atractiva, manteniendo las proporciones de las imágenes</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-10">Paso 10</button><button type="button" data-goto="paso-11">Paso 11</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C9</span><span class="cname">Sin resultados</span></div>
+      <div class="wt"><b>5 %</b><div class="bar" style="--w:5"><i></i></div></div>
+      <div class="look"><p>Mensaje informativo, también con búsqueda y filtro a la vez.</p><p class="quote"><span class="lbl">Enunciado</span> <q>mostrar un mensaje informativo cuando no haya rutinas que coincidan con la búsqueda y los filtros aplicados</q></p></div>
+      <div class="go"><button type="button" data-goto="paso-9">Paso 9</button><button type="button" data-goto="paso-11">Paso 11</button></div>
+    </li>
+    <li>
+      <div class="rn"><span class="cid">C10</span><span class="cname">Publicación y documentación</span></div>
+      <div class="wt"><b>5 %</b><div class="bar" style="--w:5"><i></i></div></div>
+      <div class="look"><p>Publicada en la máquina virtual (F5 sin errores), <code class="nw">ng build</code> correcto, README en GitHub y commits con sentido.</p></div>
+      <div class="go"><button type="button" data-goto="paso-0">Paso 0</button><button type="button" data-goto="paso-12">Paso 12</button></div>
+    </li>
+  </ol>
+  <p class="restr"><b>Restricción del enunciado:</b> «la aplicación será únicamente de consulta; no está incluido crear, modificar ni eliminar datos». Por eso la web no tiene formularios ni botones de crear, editar o borrar.</p>
+</div></section>
+<section class="sec" id="equipo"><div class="wrap">
+  <header class="sec-h"><p class="label">Equipo</p><h2>Cómo repartir el trabajo</h2><p class="sec-lead">Una propuesta de tres carriles. Cada carril es independiente si la base (pasos 0 a 2) ya está hecha. Los números cambian de color con vuestro progreso.</p></header>
+  <div class="lanes">
+    <article class="card lane">
+      <div class="lane-k"><span aria-hidden="true">A</span><h3>Datos y lógica</h3></div>
+      <div class="pills" aria-label="Pasos"><span class="bd" data-steps="3">3</span><span class="bd" data-steps="4">4</span><span class="bd" data-steps="5">5</span></div>
+      <p>Servicio, pipe y tiempo total. Se prueban con la página de prueba de <code>App</code>.</p>
+    </article>
+    <article class="card lane">
+      <div class="lane-k"><span aria-hidden="true">B</span><h3>Pantalla</h3></div>
+      <div class="pills" aria-label="Pasos"><span class="bd" data-steps="6">6</span><span class="bd" data-steps="7">7</span><span class="bd" data-steps="8">8</span><span class="bd" data-steps="9">9</span></div>
+      <p>Componentes, selección, filtro, búsqueda y mensaje sin resultados.</p>
+    </article>
+    <article class="card lane">
+      <div class="lane-k"><span aria-hidden="true">C</span><h3>Diseño y entrega</h3></div>
+      <div class="pills" aria-label="Pasos"><span class="bd" data-steps="10">10</span><span class="bd" data-steps="11">11</span><span class="bd" data-steps="12">12</span></div>
+      <p>CSS responsive, accesibilidad, pruebas, README, publicación en la VM y zip.</p>
+    </article>
+  </div>
+  <p class="base"><b>Pasos 0 a 2</b> (proyecto, JSON e interfaces): los hace una sola persona y las demás hacen <code>git pull</code>. Si sois dos, juntad A y C. Si sois cuatro, partid B: una persona hace los pasos 6 y 7 y otra los pasos 8 y 9.</p>
+  <p class="label rules-h">Reglas del equipo</p>
+  <ul class="rules"><li>Una tarjeta de Trello por paso. El título es «Paso N · nombre» y la lista de comprobación es la lista «Comprobar» de este mapa.</li><li>Una rama por paso (por ejemplo <code>paso-8-filtro</code>) y <code class="nw">git pull</code> antes de empezar.</li><li>Commits pequeños y con sentido: <code class="nw">feat: filtro por nivel</code>, <code class="nw">fix: campo series</code>.</li><li><code>app.ts</code> y <code>app.html</code> los toca una sola persona a la vez: son el punto de unión de todos.</li><li>Antes de fusionar una rama, pasad sus comprobaciones y <code class="nw">npx ng build</code>.</li></ul>
+</div></section>
+<section class="sec" id="errores"><div class="wrap">
+  <header class="sec-h"><p class="label">Errores típicos</p><h2>Antes de perder una tarde</h2><p class="sec-lead">Los fallos que ya han salido en este proyecto o que salen casi siempre.</p></header>
+  <ul class="errs"><li><div class="eh"><b><code>serie</code> en vez de <code>series</code></b><span class="where">Paso 2</span></div><p>El nombre del campo debe ser igual al del JSON. Si no, llega vacío.</p></li><li><div class="eh"><b>Un router que no hace falta</b><span class="where">Paso 0</span></div><p>Esta web es una sola página. Quitad el import de <code>./app.routes</code> y <code>provideRouter</code>. Con router, F5 puede dar error 404 en la máquina virtual.</p></li><li><div class="eh"><b>Falta <code>provideHttpClient()</code></b><span class="where">Paso 3</span></div><p>Sale <code>NullInjectorError: No provider for HttpClient</code>. Añadidlo en <code>app.config.ts</code>.</p></li><li><div class="eh"><b>URL con <code>/</code> al principio</b><span class="where">Paso 3</span></div><p>Usad <code>data/gimnasio.json</code>, no <code>/data/gimnasio.json</code>. Así funciona también con <code>--base-href</code>.</p></li><li><div class="eh"><b>Pipe sin importar</b><span class="where">Paso 4</span></div><p>Sale el error NG8004. Añadid el pipe en <code>imports</code> del componente que lo usa.</p></li><li><div class="eh"><b>Signal sin paréntesis</b><span class="where">Pasos 3 y 8</span></div><p>Una signal se lee con <code>()</code>: <code>workouts()</code>, no <code>workouts</code>.</p></li><li><div class="eh"><b>Buscar sin pasar a minúsculas</b><span class="where">Paso 8</span></div><p>Usad <code>toLowerCase()</code> en el nombre de la rutina y en el texto escrito.</p></li><li><div class="eh"><b><code>lang="en"</code> en <code>index.html</code></b><span class="where">Paso 10</span></div><p>Cambiadlo a <code>lang="es"</code>. La rúbrica mira la accesibilidad.</p></li><li><div class="eh"><b>VS Code en modo restringido</b><span class="where">Paso 0</span></div><p>Si salen errores rojos que no tienen sentido, pulsad «Confiar» en el aviso de VS Code y arrancad de nuevo <code class="nw">ng serve</code>.</p></li><li><div class="eh"><b>Zip con <code>node_modules</code></b><span class="where">Paso 12</span></div><p>Pesa más de 70 MB. Borrad <code>node_modules</code>, <code>.angular</code> y <code>dist</code> antes de comprimir.</p></li></ul>
+</div></section></main>
+<footer class="foot"><div class="wrap">
+  <p>Guía hecha el 22 de octubre de 2026 con el estado del proyecto en esa fecha. Si el proyecto cambia, se actualiza este mismo enlace.</p>
+  <p>Basada en el enunciado y en la rúbrica de Desarrollo de Interfaces del Reto 1 (curso 26/27).</p>
+</div></footer></div>
+<script>
+(function () {
+  var KEY = 'gymapp-guia-v1';
+  var doc = document;
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var boxes = Array.prototype.slice.call(doc.querySelectorAll('input[data-check]'));
+  var diffs = {};
+  try { diffs = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { diffs = {}; }
+  boxes.forEach(function (b) {
+    if (Object.prototype.hasOwnProperty.call(diffs, b.id)) b.checked = !!diffs[b.id];
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(diffs)); } catch (e) {} }
+
+  var TXT = { done: 'Hecho', doing: 'En curso', todo: 'Por hacer' };
+  var st = {};
+  function compute() {
+    var per = {};
+    boxes.forEach(function (b) {
+      var n = b.getAttribute('data-step');
+      if (!per[n]) per[n] = { k: 0, t: 0 };
+      per[n].t++;
+      if (b.checked) per[n].k++;
+    });
+    st = {};
+    Object.keys(per).forEach(function (n) {
+      var p = per[n];
+      st[n] = { k: p.k, t: p.t, s: p.k === 0 ? 'todo' : (p.k === p.t ? 'done' : 'doing') };
+    });
+  }
+  function refresh() {
+    compute();
+    var tot = { done: 0, doing: 0, todo: 0 }, ck = 0, all = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll('.step'), function (li) {
+      var n = li.getAttribute('data-step'), s = st[n];
+      if (!s) return;
+      li.setAttribute('data-state', s.s);
+      var a = li.querySelector('[data-role="state"]'); if (a) a.textContent = TXT[s.s];
+      var c = li.querySelector('[data-role="count"]'); if (c) c.textContent = s.k + '/' + s.t;
+      tot[s.s]++; ck += s.k; all += s.t;
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll('.seg'), function (a) {
+      var n = a.getAttribute('data-step'), s = st[n];
+      if (!s) return;
+      a.setAttribute('data-state', s.s);
+      a.setAttribute('aria-label', 'Paso ' + n + ': ' + a.getAttribute('data-title') + ', ' + TXT[s.s].toLowerCase() + ' (' + s.k + ' de ' + s.t + ')');
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-steps]'), function (el) {
+      var list = el.getAttribute('data-steps').split(','), d = 0, any = 0;
+      list.forEach(function (n) { var s = st[n]; if (!s) return; if (s.s === 'done') d++; if (s.s !== 'todo') any++; });
+      el.classList.remove('is-done', 'is-doing');
+      if (d === list.length) el.classList.add('is-done'); else if (any > 0) el.classList.add('is-doing');
+    });
+    var set = function (id, v) { var e = doc.getElementById(id); if (e) e.textContent = v; };
+    set('t-done', tot.done + (tot.done === 1 ? ' paso hecho' : ' pasos hechos'));
+    set('t-doing', tot.doing + ' en curso');
+    set('t-todo', tot.todo + ' por hacer');
+    set('t-checks', ck + ' de ' + all + ' casillas marcadas');
+  }
+
+  doc.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.matches || !t.matches('input[data-check]')) return;
+    if (t.checked === t.defaultChecked) { delete diffs[t.id]; } else { diffs[t.id] = t.checked; }
+    save();
+    refresh();
+  });
+
+  function scrollTo(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var g = a.getAttribute('data-goto');
+    var el = doc.getElementById(g);
+    if (!el) return;
+    var d = el.querySelector ? el.querySelector('details') : null;
+    if (d) d.open = true;
+    scrollTo(el);
+  });
+
+  function all(open) {
+    Array.prototype.forEach.call(doc.querySelectorAll('.step details'), function (d) { d.open = open; });
+  }
+  var bo = doc.getElementById('open-all'), bc = doc.getElementById('close-all'), br = doc.getElementById('reset');
+  if (bo) bo.addEventListener('click', function () { all(true); });
+  if (bc) bc.addEventListener('click', function () { all(false); });
+  if (br) br.addEventListener('click', function () {
+    diffs = {};
+    save();
+    boxes.forEach(function (b) { b.checked = b.defaultChecked; });
+    refresh();
+  });
+
+  refresh();
+})();
+</script>
+
+</body></html>

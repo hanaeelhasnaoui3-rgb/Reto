@@ -1,0 +1,68 @@
+:root {
+  --azul: #0b6cd9;
+  --azul-texto: #0a58b5;
+  --azul-claro: #e6f1fe;
+  --marino: #142232;
+  --fondo: #f3f6fb;
+  --blanco: #ffffff;
+  --texto: #172536;
+  --gris: #5a6b82;
+  --borde: #d5deea;
+}
+
+/* Estilos generales de toda la pagina */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.4 ;
+}
+
+/* Las imagenes nunca se salen de su caja */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Los botones y las cajas de texto usan la letra de la pagina */
+button,input {
+  font: inherit;
+}
+
+/* Se ve donde esta el teclado (tecla Tab) */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Etiqueta de nivel (la usan la tarjeta y el detalle) */
+.nivel {
+  display: inline-block;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+}
+
+.nivel.principiante {
+  background: #d9f4e8;
+  color: #0a6b43;
+}
+
+.nivel.intermedio{
+  background: #fdefc3;
+  color: #6e5200 ;
+}
+
+.nivel.avanzado {
+  background: #fbdcdc;
+  color: #9b1f1f ;
+}

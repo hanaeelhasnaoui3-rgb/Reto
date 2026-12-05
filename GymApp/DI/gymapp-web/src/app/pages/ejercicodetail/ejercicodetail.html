@@ -1,0 +1,91 @@
+<main class="pagina">
+  <a routerLink="/" class="volver">
+    ← Volver a las rutinas
+  </a>
+
+  @if (servicio.cargando()) {
+    <p role="status">Cargando ejercicio...</p>
+
+  } @else if (servicio.error()) {
+    <div role="alert">
+      <p>{{ servicio.error() }}</p>
+
+      <button type="button" (click)="servicio.cargarDatos()">
+        Reintentar
+      </button>
+    </div>
+
+  } @else if (ejercicio(); as actual) {
+    <article class="detalle">
+      <div class="imagen">
+        @if (actual.series.length > 0) {
+          <img
+            [src]="actual.series[0].foto"
+            [alt]="actual.nombre"
+          />
+        } @else {
+          <p>Imagen no disponible</p>
+        }
+      </div>
+
+      <div class="informacion">
+        <span class="etiqueta">DETALLE DEL EJERCICIO</span>
+
+        <h1>{{ actual.nombre }}</h1>
+
+        <p class="descripcion">{{ actual.descripcion }}</p>
+
+        <div class="datos">
+          <div class="dato">
+            <span>Series</span>
+            <strong>{{ actual.series.length }}</strong>
+          </div>
+
+          <div class="dato">
+            <span>Descanso por serie</span>
+            <strong>{{ actual.descanso | duracion }}</strong>
+          </div>
+
+          <div class="dato">
+            <span>Tiempo total</span>
+            <strong>{{ tiempoTotal() | duracion }}</strong>
+          </div>
+        </div>
+
+        <h2>Series del ejercicio</h2>
+
+        <div class="series">
+          @for (serie of actual.series; track $index) {
+            <div class="serie">
+              <img
+                class="foto-serie"
+                [src]="serie.foto"
+                [alt]="actual.nombre + ' - ' + serie.nombre"
+              />
+
+              <div class="texto-serie">
+                <h3>{{ serie.nombre }}</h3>
+
+                <p>
+                  Repeticiones:
+                  <strong>{{ serie.repeticiones }}</strong>
+                </p>
+
+                <p>
+                  Duración:
+                  <strong>{{ serie.duracion | duracion }}</strong>
+                </p>
+              </div>
+            </div>
+
+          } @empty {
+            <p>No hay series disponibles.</p>
+          }
+        </div>
+      </div>
+    </article>
+
+  } @else {
+    <p>Ejercicio no encontrado. Vuelve a las rutinas.</p>
+  }
+</main>

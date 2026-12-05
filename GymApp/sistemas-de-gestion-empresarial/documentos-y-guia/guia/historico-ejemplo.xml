@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<historico usuario="7">
+  <entrenamiento>
+    <workout>Movilidad matinal</workout>
+    <nivel>0</nivel>
+    <fecha>2026-10-12T07:45:10</fecha>
+    <tiempoTotal>05:18</tiempoTotal>
+    <tiempoPrevisto>04:50</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Movilidad matinal</workout>
+    <nivel>0</nivel>
+    <fecha>2026-10-13T18:20:41</fecha>
+    <tiempoTotal>05:10</tiempoTotal>
+    <tiempoPrevisto>04:50</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Sesión de Pilates Core</workout>
+    <nivel>1</nivel>
+    <fecha>2026-10-14T07:50:02</fecha>
+    <tiempoTotal>06:03</tiempoTotal>
+    <tiempoPrevisto>05:22</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Sesión de Pilates Core</workout>
+    <nivel>1</nivel>
+    <fecha>2026-10-15T19:05:33</fecha>
+    <tiempoTotal>03:17</tiempoTotal>
+    <tiempoPrevisto>05:22</tiempoPrevisto>
+    <completado>60</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Movilidad matinal</workout>
+    <nivel>0</nivel>
+    <fecha>2026-10-16T07:40:18</fecha>
+    <tiempoTotal>05:08</tiempoTotal>
+    <tiempoPrevisto>04:50</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Sesión de Pilates Core</workout>
+    <nivel>1</nivel>
+    <fecha>2026-10-18T10:12:50</fecha>
+    <tiempoTotal>06:03</tiempoTotal>
+    <tiempoPrevisto>05:22</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Fuerza de piernas</workout>
+    <nivel>2</nivel>
+    <fecha>2026-10-19T18:30:07</fecha>
+    <tiempoTotal>10:16</tiempoTotal>
+    <tiempoPrevisto>08:20</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Sesión de Pilates Core</workout>
+    <nivel>1</nivel>
+    <fecha>2026-10-20T07:55:44</fecha>
+    <tiempoTotal>06:29</tiempoTotal>
+    <tiempoPrevisto>05:22</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Fuerza de piernas</workout>
+    <nivel>2</nivel>
+    <fecha>2026-10-21T19:15:29</fecha>
+    <tiempoTotal>04:10</tiempoTotal>
+    <tiempoPrevisto>08:20</tiempoPrevisto>
+    <completado>45</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>Fuerza de piernas</workout>
+    <nivel>2</nivel>
+    <fecha>2026-10-23T18:10:15</fecha>
+    <tiempoTotal>09:07</tiempoTotal>
+    <tiempoPrevisto>08:20</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>HIIT Express</workout>
+    <nivel>3</nivel>
+    <fecha>2026-10-24T09:30:00</fecha>
+    <tiempoTotal>08:46</tiempoTotal>
+    <tiempoPrevisto>07:35</tiempoPrevisto>
+    <completado>100</completado>
+  </entrenamiento>
+  <entrenamiento>
+    <workout>HIIT Express</workout>
+    <nivel>3</nivel>
+    <fecha>2026-10-26T18:45:12</fecha>
+    <tiempoTotal>05:31</tiempoTotal>
+    <tiempoPrevisto>07:35</tiempoPrevisto>
+    <completado>70</completado>
+  </entrenamiento>
+</historico>

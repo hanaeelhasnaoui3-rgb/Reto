@@ -1,0 +1,38 @@
+
+<main class="contenido">
+  @if (servicio.cargando()) {
+    <p class="mensaje" role="status">
+      Cargando rutinas...
+    </p>
+
+  } @else if (servicio.error()) {
+    <div class="mensaje error" role="alert">
+      <p>{{ servicio.error() }}</p>
+
+      <button type="button" (click)="servicio.cargarDatos()">
+        Reintentar
+      </button>
+    </div>
+
+  } @else {
+    <div class="zonas">
+      <app-workout-filter
+        [busqueda]="busqueda()"
+        [nivel]="nivel()"
+        (busquedaChange)="cambiarBusqueda($event)"
+        (nivelChange)="cambiarNivel($event)"
+      />
+
+      <app-workout-list
+        [workouts]="workoutsFiltrados()"
+        [seleccionado]="seleccionado()"
+        (seleccionar)="seleccionado.set($event)"
+      />
+
+      <app-workout-detail
+        [workout]="seleccionado()"
+        [workoutIndice]="indiceSeleccionado()"
+      />
+    </div>
+  }
+</main>

@@ -1,0 +1,65 @@
+
+# =====================================
+# GymApp - Git Ignore
+# Java | Angular | Firebase
+# =====================================
+
+# Java - Archivos compilados
+*.class
+*.log
+target/
+build/
+out/
+
+# Java - Paquetes generados
+*.war
+*.nar
+*.ear
+
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Angular / Node.js
+node_modules/
+.angular/
+dist/
+coverage/
+npm-debug.log*
+
+# Firebase - Credenciales privadas
+.env
+.env.*
+!.env.example
+*service-account*.json
+*firebase-adminsdk*.json
+**/serviceAccountKey.json
+/gymserver/firebase-credenciales.json
+
+# Archivos temporales
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Java - Archivos de error
+hs_err_pid*
+replay_pid*
+
+# Maquinas virtuales
+*.ova
+*.vmdk
+*.vdi
+*.vbox
+*.vbox-prev
+*.vmem

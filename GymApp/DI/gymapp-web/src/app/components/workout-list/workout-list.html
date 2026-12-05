@@ -1,0 +1,37 @@
+
+<section class="lista">
+
+  <div class="cabecera-lista">
+    <div>
+      <p class="subtitulo">ENTRENA A TU MANERA</p>
+      <h2>Rutinas disponibles</h2>
+    </div>
+
+    <span class="contador">
+      {{ workouts.length }} rutinas
+    </span>
+  </div>
+
+  @if (workouts.length === 0) {
+
+    <p class="sin-resultados">
+      No hay rutinas disponibles.
+    </p>
+
+  } @else {
+
+    <ul>
+      @for (workout of workouts; track workout) {
+        <li>
+          <app-workout-card
+            [workout]="workout"
+            [seleccionado]="seleccionado === workout"
+            (seleccionar)="seleccionar.emit($event)"
+          />
+        </li>
+      }
+    </ul>
+
+  }
+
+</section>

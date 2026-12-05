@@ -1,0 +1,37 @@
+
+<div class="tarjeta" [class.seleccionada]="seleccionado">
+
+  @if (workout.video) {
+    <video
+      class="video-workout"
+      controls
+      preload="metadata"
+      [src]="workout.video">
+    </video>
+  } @else {
+    <div class="sin-video">Vídeo no disponible</div>
+  }
+
+  <div class="info">
+
+    <span class="nombre">{{ workout.nombre }}</span>
+
+    <span class="nivel" [class]="categoria()">
+      {{ categoria() | titlecase }}
+    </span>
+
+    <span class="datos">
+      {{ workout.ejercicios.length }} ejercicios
+      · {{ tiempoTotal() | duracion }}
+    </span>
+
+  </div>
+
+  <button
+    type="button"
+    class="boton-detalles"
+    (click)="seleccionar.emit(workout)">
+    Ver detalles
+  </button>
+
+</div>

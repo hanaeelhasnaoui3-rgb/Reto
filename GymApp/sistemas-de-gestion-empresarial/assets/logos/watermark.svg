@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="151.22777"
+   height="126.20236"
+   viewBox="0 0 151.22777 126.20236"
+   version="1.1"
+   id="svg24"
+   sodipodi:docname="logo.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview24"
+     pagecolor="#ffffff"
+     bordercolor="#cccccc"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="1"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="6.2994066"
+     inkscape:cx="75.721418"
+     inkscape:cy="63.101182"
+     inkscape:window-width="1920"
+     inkscape:window-height="1004"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg24">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="151.22777"
+       height="126.20236"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs11">
+    <linearGradient
+       id="eem-logo-color-a"
+       x1="102.26729"
+       x2="121.02169"
+       y1="113.51846"
+       y2="-5.250288"
+       gradientTransform="scale(0.90129641,1.1095129)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#0092A4"
+         id="stop1" />
+      <stop
+         offset="12.02%"
+         stop-color="#00879E"
+         id="stop2" />
+      <stop
+         offset="37.52%"
+         stop-color="#006789"
+         id="stop3" />
+      <stop
+         offset="74.14%"
+         stop-color="#1D3568"
+         id="stop4" />
+      <stop
+         offset="88.93%"
+         stop-color="#29235C"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#29235C"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="eem-logo-color-b"
+       x1="36.81142"
+       x2="36.81142"
+       y1="22.176928"
+       y2="95.253616"
+       gradientTransform="scale(0.97227214,1.0285186)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#0092A5"
+         id="stop7" />
+      <stop
+         offset="27.58%"
+         stop-color="#0098B6"
+         id="stop8" />
+      <stop
+         offset="85.92%"
+         stop-color="#2FA8DF"
+         id="stop9" />
+      <stop
+         offset="88.93%"
+         stop-color="#36A9E1"
+         id="stop10" />
+      <stop
+         offset="100%"
+         stop-color="#36A9E1"
+         id="stop11" />
+    </linearGradient>
+    <filter
+       inkscape:collect="always"
+       style="color-interpolation-filters:sRGB"
+       id="filter1"
+       x="-0.028147739"
+       y="-0.033729319"
+       width="1.0562955"
+       height="1.0674586">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="1.7736333"
+         id="feGaussianBlur1" />
+    </filter>
+  </defs>
+  <g
+     fill="none"
+     id="g24"
+     transform="translate(-0.29956099,-0.50000001)"
+     style="opacity:0.36019156;mix-blend-mode:normal;filter:url(#filter1)">
+    <path
+       fill="url(#eem-logo-color-a)"
+       d="m 145.2,0.9 c -3.3,0.6 -15.2,14.9 -41,21 -25.3,6 -22.4,26.7 5.5,37.9 1.1,0.5 1.2,1.5 1.2,1.8 0,0.4 -0.1,1.3 -1.2,1.7 -0.4,0.1 -0.8,0.3 -1.3,0.4 -4.4,1.2 -11.2,2.3 -16.7,3.1 -2.2,0.3 -4.3,0.7 -5.9,0.9 C 74,69.8 51.1,77.8 49.2,93 c -1.4,11.2 3.9,30.9 49.3,33.6 7.6,0.5 26.4,-0.8 33.2,-4.6 0,0 0,0 0.1,0 2.3,-1.1 3.4,-3.4 2.9,-5.8 -0.5,-2.5 -2.6,-4.4 -5.3,-4.5 l -5.5,-0.4 C 98.5,109.7 66.2,107 72.7,84.5 73.7,80.9 78.6,76 95,73.4 c 0.7,-0.1 18.4,-3 26.8,-6.4 1.5,-0.6 2.6,-1.3 3.6,-1.9 0.3,-0.2 0.6,-0.4 1,-0.6 3.4,-2 5.2,-4.5 5.4,-7.4 0.4,-6.4 -7.5,-12.4 -13.2,-16.8 -1.8,-1.3 -3.4,-2.6 -4.1,-3.3 -1.3,-1.5 -1.8,-3 -1.4,-4.3 0.4,-1.3 1.8,-2.4 3.8,-2.9 9.4,-2.5 27.1,-6.1 33.2,-20.1 0.2,-0.5 2.6,-4.6 0.7,-7.4 -0.6,-0.9 -1.8,-1.8 -3.9,-1.8 -0.6,0.2 -1.1,0.3 -1.7,0.4"
+       id="path19"
+       style="fill:url(#eem-logo-color-a)" />
+    <path
+       fill="url(#eem-logo-color-b)"
+       d="m 22,23.9 c 0,0 0,0 0,0 -1.5,0.5 -2.4,1.8 -2.3,3.4 0.1,1.6 1.3,2.9 2.9,3.2 l 3.4,0.7 c 15.6,3.1 35.4,7.3 29.6,20.7 -0.9,2.1 -4.3,4.8 -14.7,5.1 -0.5,0 -11.7,0.4 -17.1,1.8 -1,0.3 -1.7,0.6 -2.4,0.9 -0.2,0.1 -0.4,0.2 -0.6,0.3 -2.3,1 -3.6,2.4 -3.9,4.1 -0.7,3.9 3.6,8.3 6.8,11.4 1,1 1.9,1.9 2.2,2.4 0.7,1 0.9,2 0.5,2.8 -0.4,0.8 -1.3,1.3 -2.6,1.5 -6,0.8 -17.3,1.6 -22.2,9.8 -0.2,0.3 -2,2.6 -1,4.5 C 1,97.2 1.8,98.1 3.9,98 6,97.9 14.5,90 31,88.3 47.1,86.6 47,73.6 30.7,64.4 30,64 30.1,63.4 30.1,63.2 c 0,-0.2 0.2,-0.8 0.9,-0.9 0.3,-0.1 0.5,-0.1 0.8,-0.1 2.8,-0.4 7.2,-0.5 10.6,-0.6 1.4,0 2.7,-0.1 3.7,-0.1 C 53.6,61.2 68.4,58 70.8,48.7 72.5,41.9 70.8,29.3 43,23.9 40.4,23.4 35.7,23 31.2,23 27.5,22.8 24.1,23.1 22,23.9"
+       id="path20"
+       style="fill:url(#eem-logo-color-b)" />
+  </g>
+</svg>

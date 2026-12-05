@@ -1,0 +1,134 @@
+
+.detalle {
+  background: white;
+  border: 1px solid #d5e0ee;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.cabecera-detalle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #142232;
+}
+
+.nivel {
+  background: #e2efff;
+  color: #1684f8;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.descripcion {
+  color: #65748a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+h3 {
+  margin-top: 24px;
+  color: #142232;
+  font-size: 16px;
+}
+
+.ejercicio {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f3f6fb;
+  border: 1px solid #d5e0ee;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.ejercicio img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.info-ejercicio {
+  min-width: 0;
+}
+
+.info-ejercicio h4 {
+  margin: 0 0 6px;
+  color: #142232;
+  font-size: 14px;
+}
+
+.info-ejercicio p {
+  margin: 5px 0;
+  color: #65748a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.info-ejercicio .datos {
+  color: #1684f8;
+  font-weight: 600;
+}
+
+.tiempo-total {
+  background: #e2efff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tiempo-total span {
+  color: #356a9f;
+  font-size: 12px;
+}
+
+.tiempo-total strong {
+  color: #142232;
+  font-size: 22px;
+}
+
+.sin-seleccion {
+  text-align: center;
+  padding: 30px 10px;
+  color: #65748a;
+}
+.ver-series {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 16px;
+  background: #0b6cd9;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.ver-series:hover {
+  background: #0958b3;
+}
+
+.ver-series:focus-visible {
+  outline: 3px solid #142232;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .ejercicio {
+    flex-direction: column;
+  }
+}

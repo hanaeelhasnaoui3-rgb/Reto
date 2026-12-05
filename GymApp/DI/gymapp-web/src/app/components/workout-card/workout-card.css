@@ -1,0 +1,102 @@
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  background: white;
+  border: 2px solid #dce4ee;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.tarjeta.seleccionada {
+  border-color: #1684f8;
+}
+
+.video-workout,
+.sin-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #142232;
+}
+
+.video-workout {
+  object-fit: contain;
+}
+
+.sin-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.nombre {
+  font-size: 15px;
+  font-weight: bold;
+  color: #142232;
+}
+
+.nivel {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.principiante {
+  background: #daf5e9;
+  color: #008b63;
+}
+
+.intermedio {
+  background: #fff3cd;
+  color: #a97700;
+}
+
+.avanzado {
+  background: #ffe2e2;
+  color: #c62828;
+}
+
+.datos {
+  color: #65748a;
+  font-size: 12px;
+}
+
+.boton-detalles {
+  width: 100%;
+  padding: 11px;
+  background: #edf3f9;
+  color: #142232;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.boton-detalles:hover,
+.tarjeta.seleccionada .boton-detalles {
+  background: #1684f8;
+  color: white;
+}
